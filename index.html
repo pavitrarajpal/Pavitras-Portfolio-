@@ -8,170 +8,219 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Inter:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=v3" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/PinyonScript-Regular.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="stylesheet" href="assets/style.css?v=v6" />
 <script>document.documentElement.className = "js";</script>
 </head>
-<body>
+<body class="is-home">
 
-<!-- site.js fills this with drifting petals; remove it to switch them off -->
-<div class="petals" aria-hidden="true"></div>
+<main>
+  <!-- ============================================================
+       OPENING SCREEN
+       The intro is taller than the screen. The stage inside sticks to
+       the viewport while you scroll through it, and site.js uses that
+       scroll distance to fly the objects out from behind the name,
+       turn the star, and fade the brown into peony.
+       ============================================================ -->
+  <section class="intro-wrap" id="top" data-intro>
+    <div class="intro">
 
-<main class="home">
-  <div class="stage">
-
-    <!-- centre: handwritten hello + typed line -->
-    <h1 class="signature">hi! i&rsquo;m pavitra! <span class="lily-mark"></span></h1>
-    <p class="tagline" data-greet data-type="click around to learn about me:)"></p>
-
-    <!-- 1 · film strip → stills -->
-    <a class="pin" href="stills.html" style="--rot:-19deg; --delay:.05s; left:52px; top:14px;" aria-label="Stills">
-      <span class="film">
-        <span class="slot" data-ph="film"><img src="photos/life1.jpg" alt="" /></span>
-        <span class="slot" data-ph="film"><img src="photos/life2.jpg" alt="" /></span>
-        <span class="slot" data-ph="film"><img src="photos/life3.jpg" alt="" /></span>
-        <span class="slot" data-ph="film"><img src="photos/life4.jpg" alt="" /></span>
-        <span class="pin__tag">stills</span>
-      </span>
-    </a>
-
-    <!-- 2 · notebook + pen → projects -->
-    <a class="pin" href="projects.html" style="--rot:-27deg; --delay:.12s; right:36px; top:46px;" aria-label="Projects">
-      <span class="note-obj">
-        <span class="notebook"><span class="pen"></span></span>
-        <span class="pin__tag">projects</span>
-      </span>
-    </a>
-
-    <!-- 3 · sticky note → email -->
-    <a class="pin" data-contact="email" href="mailto:hello@pavitrarajpal.com" style="--rot:-7deg; --delay:.19s; left:322px; top:34px;" aria-label="Email me">
-      <span class="sticky">
-        <span class="hand">say hi!</span>
-        <span class="sub">email me</span>
-        <span class="pin__tag">email me</span>
-      </span>
-    </a>
-
-    <!-- 4 · record sleeve → music  (was a second link to interests) -->
-    <a class="pin" href="music.html" style="--rot:8deg; --delay:.26s; right:332px; top:62px;" aria-label="Music">
-      <span class="record">
-        <span class="record__disc"></span>
-        <span class="record__sleeve"><span class="record__play"></span></span>
-        <span class="pin__tag">music</span>
-      </span>
-    </a>
-
-    <!-- 9 · coffee mug → work -->
-    <a class="pin" href="work.html" style="--rot:-4deg; --delay:.60s; left:486px; top:556px;" aria-label="Work">
-      <span class="mug">
-        <span class="mug__steam"></span>
-        <span class="mug__cup"><span class="mug__handle"></span></span>
-        <span class="pin__tag">what i do</span>
-      </span>
-    </a>
-
-    <!-- decorative: a coffee ring stained into the paper, and a guitar pick -->
-    <span class="ring" style="left:496px; top:100px; --r:80px;" aria-hidden="true"></span>
-    <span class="ring" style="left:846px; top:612px; --r:64px;" aria-hidden="true"></span>
-
-    <span class="pick" style="position:absolute; left:262px; top:646px; transform:rotate(-16deg);" aria-hidden="true">
-      <svg viewBox="-36 -38 72 76" xmlns="http://www.w3.org/2000/svg">
-        <path d="M-30 -14 C-30 -29 -16 -34 0 -34 C16 -34 30 -29 30 -14 C30 7 10 31 0 34 C-10 31 -30 7 -30 -14Z"
-              fill="#f3c4d2" stroke="#cf6382" stroke-width="3.2" stroke-linejoin="round" />
-        <g stroke="#cf6382" stroke-width="1.8" opacity="0.55">
-          <path d="M-17 -16 h34" /><path d="M-15 -5 h30" /><path d="M-11 6 h22" />
-        </g>
+      <!-- the big star, half off the right edge -->
+      <svg class="intro__star" viewBox="-100 -100 200 200" aria-hidden="true">
+        <polygon points="0,-100 24.7,-34 95.1,-30.9 39.9,13 58.8,80.9 0,42 -58.8,80.9 -39.9,13 -95.1,-30.9 -24.7,-34" />
       </svg>
-    </span>
 
-    <!-- 5 · polaroid → about me -->
-    <a class="pin" href="about.html" style="--rot:8deg; --delay:.33s; left:30px; top:430px;" aria-label="About me">
-      <span class="polaroid">
-        <span class="slot" data-ph="portrait"><img src="photos/portrait.jpg" alt="" /></span>
-        <span class="polaroid__cap">me :)</span>
-        <span class="pin__tag">about me</span>
+      <div class="intro__center">
+        <h1 class="hello">
+          <span class="hello__hi">hi! i&rsquo;m</span>
+          <span class="hello__name">Pavitra</span>
+        </h1>
+        <p class="tagline" data-greet data-type="click around to learn about me:)"></p>
+      </div>
+
+      <span class="scroll-hint" aria-hidden="true">scroll</span>
+
+      <!-- Each object is a cut-out photo (assets/home/) and jumps to its section.
+           --x / --y   where it lands on a desktop screen (% of the screen)
+           --mx / --my where it lands on a phone
+           --w         its width on a large desktop; site.js scales it to fit
+           --rot       the tilt it rests at -->
+
+      <!-- camera → gallery -->
+      <a class="fly" href="#gallery" aria-label="Gallery"
+         style="--x:5%; --y:7%; --mx:3%; --my:5%; --w:210px; --rot:-8deg;">
+        <span class="fly__art"><img src="assets/home/camera.png" alt="" width="460" height="362" /></span>
+      </a>
+
+      <!-- envelope → email -->
+      <a class="fly" data-contact="email" href="mailto:hello@pavitrarajpal.com" aria-label="Email me"
+         style="--x:26%; --y:5%; --mx:58%; --my:4%; --w:190px; --rot:7deg;">
+        <span class="fly__art"><img src="assets/home/envelope.png" alt="" width="460" height="325" /></span>
+      </a>
+
+      <!-- walkman → music -->
+      <a class="fly" href="#music" aria-label="Music"
+         style="--x:55%; --y:8%; --mx:50%; --my:19%; --w:220px; --rot:-9deg;">
+        <span class="fly__art"><img src="assets/home/walkman.png" alt="" width="460" height="260" /></span>
+      </a>
+
+      <!-- folder → projects -->
+      <a class="fly" href="#projects" aria-label="Projects"
+         style="--x:80%; --y:6%; --mx:8%; --my:22%; --w:170px; --rot:6deg;">
+        <span class="fly__art"><img src="assets/home/folder.png" alt="" width="460" height="383" /></span>
+      </a>
+
+      <!-- bunny → about me -->
+      <a class="fly" href="#about" aria-label="About me"
+         style="--x:9%; --y:33%; --mx:6%; --my:62%; --w:118px; --rot:-5deg;">
+        <span class="fly__art"><img src="assets/home/bunny.png" alt="" width="257" height="460" /></span>
+      </a>
+
+      <!-- snoopy → interests -->
+      <a class="fly" href="#interests" aria-label="Interests"
+         style="--x:80%; --y:36%; --mx:68%; --my:61%; --w:175px; --rot:4deg;">
+        <span class="fly__art"><img src="assets/home/snoopy.png" alt="" width="456" height="460" /></span>
+      </a>
+
+      <!-- books → professional -->
+      <a class="fly" href="#professional" aria-label="Professional"
+         style="--x:8%; --y:71%; --mx:6%; --my:85%; --w:190px; --rot:-3deg;">
+        <span class="fly__art"><img src="assets/home/books.png" alt="" width="460" height="406" /></span>
+      </a>
+
+      <!-- flip phone → socials -->
+      <a class="fly" href="#socials" aria-label="Socials"
+         style="--x:33%; --y:68%; --mx:42%; --my:82%; --w:92px; --rot:11deg;">
+        <span class="fly__art"><img src="assets/home/flipphone.png" alt="" width="205" height="460" /></span>
+      </a>
+
+      <!-- macbook → what i do -->
+      <a class="fly" href="#work" aria-label="What I do"
+         style="--x:57%; --y:69%; --mx:60%; --my:84%; --w:250px; --rot:-4deg;">
+        <span class="fly__art"><img src="assets/home/macbook.png" alt="" width="460" height="320" /></span>
+      </a>
+
+      <!-- decorative: the lily and a guitar pick (no link) -->
+      <span class="fly fly--decor" aria-hidden="true"
+            style="--x:84%; --y:66%; --mx:38%; --my:64%; --w:150px; --rot:12deg;">
+        <span class="fly__art"><img src="assets/home/lily.png" alt="" width="411" height="460" /></span>
       </span>
-    </a>
 
-    <!-- 6 · phone → socials -->
-    <a class="pin" href="socials.html" style="--rot:4deg; --delay:.40s; left:336px; top:488px;" aria-label="Socials">
-      <span class="phone">
-        <span class="phone__screen">
-          <span class="glyph">&#9829;</span>
-          <span class="cap">socials</span>
-        </span>
-        <span class="pin__tag">socials</span>
-      </span>
-    </a>
-
-    <!-- 7 · paper stack → professional -->
-    <a class="pin" href="professional.html" style="--rot:-6deg; --delay:.47s; right:236px; top:440px;" aria-label="Professional">
-      <span class="papers">
-        <span class="clip"></span>
-        <span class="sheet"><span class="ruled"></span></span>
-        <!-- the cat, asleep on the paperwork, as cats are -->
-        <span class="cat" aria-hidden="true">
-          <svg viewBox="0 0 130 72" xmlns="http://www.w3.org/2000/svg">
-            <path d="M112 64 C126 64 130 48 118 42" stroke="#2b2430" stroke-width="8" fill="none" stroke-linecap="round" />
-            <path d="M22 24 L15 3 L40 15Z" fill="#2b2430" />
-            <path d="M98 24 L105 3 L80 15Z" fill="#2b2430" />
-            <path d="M8 64 C8 32 30 15 60 15 C90 15 112 32 112 64Z" fill="#2b2430" />
-            <ellipse class="cat__eye" cx="46" cy="37" rx="5.4" ry="6.6" fill="#7cc98d" />
-            <ellipse class="cat__eye" cx="74" cy="37" rx="5.4" ry="6.6" fill="#7cc98d" />
-            <ellipse cx="46" cy="37" rx="1.7" ry="5.6" fill="#1d2b1c" />
-            <ellipse cx="74" cy="37" rx="1.7" ry="5.6" fill="#1d2b1c" />
-            <path d="M60 47 l-4.5 5 h9Z" fill="#cf6382" />
+      <span class="fly fly--decor" aria-hidden="true"
+            style="--x:47%; --y:15%; --mx:84%; --my:32%; --w:44px; --rot:-16deg;">
+        <span class="fly__art">
+          <svg viewBox="-36 -38 72 76" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-30 -14 C-30 -29 -16 -34 0 -34 C16 -34 30 -29 30 -14 C30 7 10 31 0 34 C-10 31 -30 7 -30 -14Z"
+                  fill="#f3c4d2" stroke="#cf6382" stroke-width="3.2" stroke-linejoin="round" />
+            <g stroke="#cf6382" stroke-width="1.8" opacity="0.55">
+              <path d="M-17 -16 h34" /><path d="M-15 -5 h30" /><path d="M-11 6 h22" />
+            </g>
           </svg>
         </span>
-        <span class="pin__tag">professional</span>
       </span>
-    </a>
 
-    <!-- 8 · pressed stargazer lily, taped to the page → interests -->
-    <a class="pin" href="interests.html" style="--rot:5deg; --delay:.54s; right:14px; top:300px;" aria-label="Interests">
-      <span class="pressed">
-        <span class="pressed__tape pressed__tape--a"></span>
-        <span class="pressed__tape pressed__tape--b"></span>
-        <span class="pressed__lily">
-          <svg viewBox="-50 -54 100 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pressed stargazer lily">
-            <path d="M2 52 C-2 34 -5 18 -1 2" stroke="#8a9a6b" stroke-width="2.2" fill="none" stroke-linecap="round" />
-            <path d="M1 30 C-12 26 -18 16 -19 8 C-9 9 -1 18 1 30 Z" fill="#cfdcbe" stroke="#8a9a6b" stroke-width="1.2" />
-            <g fill="#f0b8c8" fill-opacity="0.92" stroke="#c9587a" stroke-width="1.3" stroke-linejoin="round">
-              <path d="M0 0C9-10 11-26 0-44C-11-26-9-10 0 0Z" />
-              <path d="M0 0C9-10 11-26 0-44C-11-26-9-10 0 0Z" transform="rotate(60)" />
-              <path d="M0 0C9-10 11-26 0-44C-11-26-9-10 0 0Z" transform="rotate(120)" />
-              <path d="M0 0C9-10 11-26 0-44C-11-26-9-10 0 0Z" transform="rotate(180)" />
-              <path d="M0 0C9-10 11-26 0-44C-11-26-9-10 0 0Z" transform="rotate(240)" />
-              <path d="M0 0C9-10 11-26 0-44C-11-26-9-10 0 0Z" transform="rotate(300)" />
-            </g>
-            <g fill="#c9587a" fill-opacity="0.55">
-              <circle cx="-3" cy="-16" r="1.1" /><circle cx="4" cy="-23" r="1.1" />
-              <circle cx="-6" cy="-27" r="1.1" /><circle cx="14" cy="-9" r="1.1" />
-              <circle cx="-15" cy="-8" r="1.1" /><circle cx="9" cy="14" r="1.1" />
-              <circle cx="-11" cy="12" r="1.1" /><circle cx="0" cy="19" r="1.1" />
-            </g>
-            <g stroke="#7d3a52" stroke-width="1.1" stroke-linecap="round">
-              <path d="M0 0L-12-18" /><path d="M0 0L12-18" /><path d="M0 0L0-22" />
-              <path d="M0 0L-17-9" /><path d="M0 0L17-9" />
-            </g>
-            <g fill="#a4623c">
-              <ellipse cx="-12" cy="-18" rx="2.7" ry="1.6" transform="rotate(-30 -12 -18)" />
-              <ellipse cx="12" cy="-18" rx="2.7" ry="1.6" transform="rotate(30 12 -18)" />
-              <ellipse cx="0" cy="-22" rx="2.7" ry="1.6" />
-              <ellipse cx="-17" cy="-9" rx="2.7" ry="1.6" transform="rotate(-60 -17 -9)" />
-              <ellipse cx="17" cy="-9" rx="2.7" ry="1.6" transform="rotate(60 17 -9)" />
-            </g>
-            <circle cx="0" cy="0" r="2.6" fill="#c9587a" />
-          </svg>
-        </span>
-        <span class="pressed__label">Lilium &lsquo;Stargazer&rsquo;<em>pressed &middot; mumbai, 2026</em></span>
-        <span class="pin__tag">interests</span>
-      </span>
-    </a>
+    </div>
+  </section>
 
-  </div>
+  <!-- ============================================================
+       SECTIONS — one per former page, alternating brown / peony.
+       data-tone sets each one's colour; site.js fades the page from
+       one to the next as you scroll.
+       Content goes inside each .sect__body.
+       ============================================================ -->
+  <section class="sect" id="about" data-tone="choc">
+    <header class="sect__head"><span class="sect__num">01</span><h2 class="sect__title">about me</h2></header>
+    <!-- SAMPLE TEXT — placeholder until the final wording is decided -->
+    <div class="sect__body">
+      <div class="prose-block">
+        <p class="prose-block__lead">half strategist, half daydreamer, and fully convinced the best ideas show up when you&rsquo;re not looking for them.</p>
+        <p>i&rsquo;m a digital strategy student at Jai Hind College, Mumbai, which is a fancy way of saying i spend a lot of time wondering why people stop scrolling, and the rest of it trying to make them. i started out in ad operations at JioHotstar and now work in digital ad sales, so i&rsquo;ve seen campaigns from the back end and the front.</p>
+        <p>i like numbers more than most creative people will admit to, and ideas more than most numbers people do. somewhere in the middle is where the good campaigns live, and that&rsquo;s where you&rsquo;ll usually find me.</p>
+        <p>off the clock i&rsquo;m recording guitar covers, or losing an entire evening to a bar&ccedil;a match without a single complaint. (i do have opinions about the lineup. several.)</p>
+        <p class="prose-block__sign">trust the process &mdash; Pavitra</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="work" data-tone="peony">
+    <header class="sect__head"><span class="sect__num">02</span><h2 class="sect__title">what i do</h2></header>
+    <div class="sect__body">
+      <ol class="doing">
+        <li class="doing__item">
+          <span class="doing__tag">ideas</span>
+          <h3 class="doing__title">ideation &amp; creative direction</h3>
+          <p>every group project has someone who says &ldquo;okay, but what if we&hellip;&rdquo; &mdash; at college, that&rsquo;s usually me, which is how i keep ending up as the creative director. my friends have figured this out too, so i&rsquo;m their first call when they need an idea for work or for something personal. hand me a rough thought and i&rsquo;ll happily take it all the way, from the concept to the design to the content.</p>
+        </li>
+        <li class="doing__item">
+          <span class="doing__tag">right now</span>
+          <h3 class="doing__title">digital ad sales at JioHotstar</h3>
+          <p>these days i&rsquo;m interning with the digital ad sales team at JioHotstar, watching how brands, audiences and a good idea find each other, and quietly taking notes on what makes a pitch land.</p>
+        </li>
+        <li class="doing__item">
+          <span class="doing__tag">off the clock</span>
+          <h3 class="doing__title">humming, strumming &amp; cats</h3>
+          <p>and when i&rsquo;m not doing either of those? i&rsquo;m probably humming something slightly off-key, strumming my guitar, cheering on bar&ccedil;a like the players can hear me, or petting whichever cat has agreed to it today.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sect" id="projects" data-tone="choc">
+    <header class="sect__head"><span class="sect__num">03</span><h2 class="sect__title">projects</h2></header>
+    <div class="sect__body"></div>
+  </section>
+
+  <section class="sect" id="professional" data-tone="peony">
+    <header class="sect__head"><span class="sect__num">04</span><h2 class="sect__title">professional</h2></header>
+    <div class="sect__body"></div>
+  </section>
+
+  <section class="sect" id="gallery" data-tone="choc">
+    <header class="sect__head"><span class="sect__num">05</span><h2 class="sect__title">gallery</h2></header>
+    <div class="sect__body"></div>
+  </section>
+
+  <section class="sect" id="music" data-tone="peony">
+    <header class="sect__head"><span class="sect__num">06</span><h2 class="sect__title">music</h2></header>
+    <div class="sect__body"></div>
+  </section>
+
+  <section class="sect" id="interests" data-tone="choc">
+    <header class="sect__head"><span class="sect__num">07</span><h2 class="sect__title">interests</h2></header>
+    <div class="sect__body"></div>
+  </section>
+
+  <section class="sect" id="socials" data-tone="peony">
+    <header class="sect__head"><span class="sect__num">08</span><h2 class="sect__title">socials</h2></header>
+    <div class="sect__body"></div>
+  </section>
 </main>
 
-<script src="assets/site.js?v=v3"></script>
+<!-- ============================================================
+     THE CAT — sits in the bottom-left corner on every section.
+     Her eyes follow the cursor and blink; clicking her opens the menu.
+     ============================================================ -->
+<button class="cat" type="button" data-cat aria-label="Open menu" aria-expanded="false" aria-controls="cat-menu">
+  <img src="assets/home/cat.png" alt="" width="346" height="460" />
+  <span class="cat__eye cat__eye--l"><i></i></span>
+  <span class="cat__eye cat__eye--r"><i></i></span>
+</button>
+
+<nav class="cat-menu" id="cat-menu" aria-label="Sections" hidden>
+  <a href="#top">home</a>
+  <a href="#about">about me</a>
+  <a href="#work">what i do</a>
+  <a href="#projects">projects</a>
+  <a href="#professional">professional</a>
+  <a href="#gallery">gallery</a>
+  <a href="#music">music</a>
+  <a href="#interests">interests</a>
+  <a href="#socials">socials</a>
+  <a data-contact="email" href="mailto:hello@pavitrarajpal.com">email me</a>
+</nav>
+
+<script src="assets/site.js?v=v6"></script>
 </body>
 </html>

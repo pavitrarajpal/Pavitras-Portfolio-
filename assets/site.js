@@ -73,12 +73,143 @@ const CONTACT = {
     host.append(out, caret);
 
     var i = 0;
-    (function step() {
+    function step() {
       if (i <= full.length) {
         out.textContent = full.slice(0, i++);
         setTimeout(step, 42);
       }
-    })();
+    }
+
+    // on the home intro, start typing once the objects have landed
+    var intro = host.closest('[data-intro]');
+    if (intro) {
+      intro.addEventListener('intro:landed', step, { once: true });
+    } else {
+      step();
+    }
+  }
+
+  /* --------------------------------------------------------
+     7. Home intro: objects burst out from behind the name
+        The intro section is taller than the screen and its stage
+        is sticky, so scrolling through it drives a 0 → 1 progress.
+        Each object starts hidden behind the name — small, spun
+        round — and travels out to its spot as that progress grows.
+        Scrolling back up pulls them in again.
+  -------------------------------------------------------- */
+  function initIntro() {
+    var wrap = document.querySelector('[data-intro]');
+    if (!wrap) return;
+
+    var stage = wrap.querySelector('.intro');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var flies = [].map.call(stage.querySelectorAll('.fly'), function (el) {
+      return { el: el, dx: 0, dy: 0, spin: 0 };
+    });
+
+    var STAGGER = 0.02;   // each object leaves a touch after the one before
+    var SPAN = 0.6;       // share of the scroll one object takes to land
+    var END = STAGGER * (flies.length - 1) + SPAN;   // everything has landed here
+
+    var landed = false;
+    var flight = 0;       // 0 → 1 across the whole burst
+
+    function clamp(n) { return Math.min(1, Math.max(0, n)); }
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function smooth(t) { return t * t * (3 - 2 * t); }
+
+    var CHOC = [72, 40, 28], PEONY = [243, 201, 213];
+    function mix(a, b, t) {
+      return 'rgb(' + a.map(function (v, k) { return Math.round(v + (b[k] - v) * t); }).join(',') + ')';
+    }
+
+    // where every object would sit with no transform, relative to the centre
+    function measure() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var s = w <= 720 ? Math.min(w / 700, h / 1400) : Math.min(w / 1400, h / 860);
+      stage.style.setProperty('--s', Math.max(0.42, Math.min(1.25, s)).toFixed(3));
+
+      flies.forEach(function (f) { f.el.style.transform = 'none'; });
+      var sr = stage.getBoundingClientRect();
+      var cx = sr.left + sr.width / 2, cy = sr.top + sr.height / 2;
+      flies.forEach(function (f) {
+        var r = f.el.getBoundingClientRect();
+        f.dx = cx - (r.left + r.width / 2);
+        f.dy = cy - (r.top + r.height / 2);
+        // a longer throw spins more, turning the way it travels
+        f.spin = Math.max(-260, Math.min(260, -f.dx * 0.5));
+      });
+    }
+
+    function progress() {
+      if (still) return 1;
+      var total = wrap.offsetHeight - window.innerHeight;
+      return total > 0 ? clamp(-wrap.getBoundingClientRect().top / total) : 1;
+    }
+
+    var ticking = false;
+    function render() {
+      ticking = false;
+      var p = progress();
+      flight = clamp(p / END);
+
+      flies.forEach(function (f, i) {
+        var t = clamp((p - i * STAGGER) / SPAN);
+        var e = easeOut(t), q = 1 - e;
+        f.el.style.transform =
+          'translate(' + (f.dx * q).toFixed(1) + 'px,' + (f.dy * q).toFixed(1) + 'px) ' +
+          'rotate(' + (f.spin * q).toFixed(1) + 'deg) scale(' + (0.3 + 0.7 * e).toFixed(3) + ')';
+        f.el.style.opacity = Math.min(1, t * 2.2).toFixed(3);
+      });
+
+      var e = easeOut(flight);
+      stage.style.setProperty('--name-scale', (1 - 0.12 * e).toFixed(3));
+      stage.style.setProperty('--hint-o', (1 - clamp(p * 6)).toFixed(2));
+
+      // brown fades to peony as the objects arrive, and the name swaps
+      // from peony to brown so it stays readable; the star turns slowly
+      var m = smooth(clamp((flight - 0.1) / 0.75));
+      if (m >= 1) {
+        // fully peony: from here the opening screen follows the page
+        // colour, so it fades along with the section scrolling in
+        stage.style.setProperty('--intro-bg', 'var(--page-bg)');
+        stage.style.setProperty('--intro-fg', 'var(--page-fg)');
+        stage.style.setProperty('--star-o', '0');   // it has melted in; keep it gone
+      } else {
+        stage.style.setProperty('--star-o', '1');
+        stage.style.setProperty('--intro-bg', mix(CHOC, PEONY, m));
+        // the text flips quickly around the middle of the fade, so it spends
+        // as little time as possible the same shade as the background
+        stage.style.setProperty('--intro-fg', mix(PEONY, CHOC, smooth(clamp((m - 0.3) / 0.3))));
+      }
+      stage.style.setProperty('--star-rot', (p * 72).toFixed(2) + 'deg');
+
+      var now = flight >= 0.999;
+      if (now !== landed) {
+        landed = now;
+        stage.classList.toggle('is-landed', landed);
+        if (landed) wrap.dispatchEvent(new CustomEvent('intro:landed'));
+      }
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(render);
+    }
+
+    // tabbing onto a hidden object: skip ahead so the objects are out
+    wrap.addEventListener('focusin', function () {
+      if (landed) return;
+      window.scrollTo(0, wrap.offsetTop + wrap.offsetHeight - window.innerHeight);
+    });
+
+    if (still) wrap.classList.add('is-still');
+    measure();
+    render();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measure(); render(); });
+    // fonts and images can shift the layout once they arrive
+    window.addEventListener('load', function () { measure(); render(); });
   }
 
   /* --------------------------------------------------------
@@ -187,57 +318,6 @@ const CONTACT = {
   }
 
   /* --------------------------------------------------------
-     4b. Falling lily petals
-         Fixed, hand-tuned lanes rather than random ones, so they
-         never clump. Add an empty <div class="petals"></div> to any
-         page to switch the effect on there.
-
-         x     across the screen        size  px
-         dur   seconds to fall          sway  px of drift
-         op    opacity                  delay stagger, seconds
-  -------------------------------------------------------- */
-  var PETALS = [
-    { x: '6%',  size: 13, dur: 22, sway: 34,  op: 0.50, delay: -2 },
-    { x: '18%', size:  9, dur: 26, sway: -26, op: 0.38, delay: -11 },
-    { x: '31%', size: 15, dur: 19, sway: 42,  op: 0.44, delay: -6 },
-    { x: '44%', size: 10, dur: 24, sway: -30, op: 0.34, delay: -17 },
-    { x: '57%', size: 14, dur: 21, sway: 36,  op: 0.47, delay: -9 },
-    { x: '68%', size:  9, dur: 27, sway: -22, op: 0.36, delay: -3 },
-    { x: '79%', size: 16, dur: 18, sway: 40,  op: 0.42, delay: -14 },
-    { x: '90%', size: 11, dur: 23, sway: -34, op: 0.40, delay: -7 },
-    { x: '97%', size: 12, dur: 25, sway: 28,  op: 0.33, delay: -20 }
-  ];
-
-  function initPetals() {
-    var host = document.querySelector('.petals');
-    if (!host) return;
-
-    // decorative only — skip for anyone who asked for less motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    // fewer on a phone, where they'd be denser and cost more to paint
-    var narrow = window.matchMedia('(max-width: 720px)').matches;
-    var list = narrow ? PETALS.filter(function (_, i) { return i % 2 === 0; }) : PETALS;
-
-    var frag = document.createDocumentFragment();
-    list.forEach(function (p) {
-      var el = document.createElement('span');
-      el.className = 'petal';
-      el.style.cssText =
-        '--x:' + p.x + ';' +
-        '--size:' + p.size + 'px;' +
-        '--dur:' + p.dur + 's;' +
-        '--sway:' + p.sway + 'px;' +
-        '--op:' + p.op + ';' +
-        '--delay:' + p.delay + 's;' +
-        '--sway-dur:' + (p.dur * 0.42).toFixed(1) + 's';
-      el.appendChild(document.createElement('i'));
-      frag.appendChild(el);
-    });
-    host.appendChild(frag);
-  }
-
-  /* --------------------------------------------------------
      4c. Music: lite YouTube embeds
          The sleeve is just paper until it is clicked. Only then
          does an iframe get created, so no YouTube script runs and
@@ -318,64 +398,110 @@ const CONTACT = {
   }
 
   /* --------------------------------------------------------
-     7. Interactive Walking Black Cat with Green Eyes
-        Spawns a walking cat across the screen when clicking on "pavitra"
+     7b. Section colours
+         The page holds a section's colour while you read it, then
+         fades background and text into the next section's colours
+         as that section rises into view.
   -------------------------------------------------------- */
-  function initWalkingCat() {
-    function spawnCat() {
-      document.querySelectorAll('.walking-cat-runner').forEach(function (el) { el.remove(); });
+  function initSectionFade() {
+    var sections = document.querySelectorAll('.sect[data-tone]');
+    if (!sections.length) return;
+    var body = document.body;
+    var TONES = {
+      choc:  { bg: [72, 40, 28],    fg: [243, 201, 213] },
+      peony: { bg: [243, 201, 213], fg: [72, 40, 28] }
+    };
+    // the page starts peony, where the opening screen leaves off
+    var start = TONES.peony;
 
-      var runner = document.createElement('div');
-      runner.className = 'walking-cat-runner';
-      runner.setAttribute('aria-hidden', 'true');
+    function mixRGB(a, b, t) {
+      return a.map(function (v, k) { return v + (b[k] - v) * t; });
+    }
+    function css(c) { return 'rgb(' + c.map(Math.round).join(',') + ')'; }
 
-      runner.innerHTML =
-        '<svg viewBox="0 0 140 84" width="140" height="84" class="walking-cat-svg">' +
-          '<g class="cat-body-wrap">' +
-            '<path class="cat-tail-path" d="M 24 38 C 10 24 4 8 14 4" fill="none" stroke="#1d1918" stroke-width="5" stroke-linecap="round" />' +
-            '<g class="cat-leg-back-right"><path d="M 38 48 L 30 74 L 24 74" fill="none" stroke="#12100f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>' +
-            '<g class="cat-leg-front-right"><path d="M 92 48 L 84 74 L 78 74" fill="none" stroke="#12100f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>' +
-            '<ellipse cx="62" cy="42" rx="36" ry="20" fill="#1d1918" />' +
-            '<g class="cat-leg-back-left"><path d="M 44 48 L 52 74 L 58 74" fill="none" stroke="#1d1918" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></g>' +
-            '<g class="cat-leg-front-left"><path d="M 98 48 L 106 74 L 112 74" fill="none" stroke="#1d1918" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></g>' +
-            '<circle cx="106" cy="30" r="15" fill="#1d1918" />' +
-            '<polygon points="96,18 100,4 108,16" fill="#1d1918" />' +
-            '<polygon points="108,16 114,4 118,18" fill="#1d1918" />' +
-            '<polygon points="98,17 101,8 106,15" fill="#ff9ebb" opacity="0.75" />' +
-            '<polygon points="109,15 113,8 116,17" fill="#ff9ebb" opacity="0.75" />' +
-            '<ellipse cx="104" cy="27" rx="3.5" ry="4.5" fill="#3be873" />' +
-            '<ellipse cx="114" cy="27" rx="3.5" ry="4.5" fill="#3be873" />' +
-            '<ellipse cx="104.5" cy="27" rx="1.1" ry="3.8" fill="#0d0c0b" />' +
-            '<ellipse cx="114.5" cy="27" rx="1.1" ry="3.8" fill="#0d0c0b" />' +
-            '<circle cx="103" cy="25" r="1" fill="#ffffff" />' +
-            '<circle cx="113" cy="25" r="1" fill="#ffffff" />' +
-            '<polygon points="108,32 111,32 109.5,34" fill="#ff9ebb" />' +
-            '<path d="M 113 33 L 130 30 M 113 35 L 128 36 M 100 33 L 84 30 M 100 35 L 86 36" stroke="rgba(255, 255, 255, 0.7)" stroke-width="1" />' +
-          '</g>' +
-        '</svg>';
+    var queued = false;
+    function paint() {
+      queued = false;
+      var vh = window.innerHeight;
+      var bg = start.bg, fg = start.fg;
+      [].forEach.call(sections, function (sec) {
+        var tone = TONES[sec.dataset.tone];
+        // 0 when the section's top reaches the bottom of the screen,
+        // 1 once it's a third of the way up
+        var t = (vh - sec.getBoundingClientRect().top) / (vh * 0.67);
+        t = Math.min(1, Math.max(0, t));
+        t = t * t * (3 - 2 * t);
+        bg = mixRGB(bg, tone.bg, t);
+        fg = mixRGB(fg, tone.fg, t);
+      });
+      body.style.setProperty('--page-bg', css(bg));
+      body.style.setProperty('--page-fg', css(fg));
+    }
+    function onScroll() {
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+    }
+    paint();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  }
 
-      document.body.appendChild(runner);
+  /* --------------------------------------------------------
+     8. The cat, bottom-left on every section
+        Her eyes follow the cursor (or a finger), she blinks slowly
+        every 3–5 seconds, and clicking her opens the section menu.
+  -------------------------------------------------------- */
+  function initCat() {
+    var cat = document.querySelector('[data-cat]');
+    if (!cat) return;
+    var menu = document.getElementById(cat.getAttribute('aria-controls'));
+    var balls = cat.querySelectorAll('.cat__eye i');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      setTimeout(function () {
-        if (runner && runner.parentNode) runner.remove();
-      }, 4200);
+    var pointer = null, queued = false;
+    function look() {
+      queued = false;
+      if (!pointer) return;
+      [].forEach.call(balls, function (ball) {
+        var r = ball.parentNode.getBoundingClientRect();
+        var ex = r.left + r.width / 2, ey = r.top + r.height / 2;
+        var a = Math.atan2(pointer.y - ey, pointer.x - ex);
+        var reach = r.width * 0.13 * Math.min(1, Math.hypot(pointer.x - ex, pointer.y - ey) / 160);
+        ball.style.setProperty('--ex', (Math.cos(a) * reach).toFixed(1) + 'px');
+        ball.style.setProperty('--ey', (Math.sin(a) * reach).toFixed(1) + 'px');
+      });
+    }
+    window.addEventListener('pointermove', function (e) {
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!queued) { queued = true; requestAnimationFrame(look); }
+    }, { passive: true });
+
+    if (!still) {
+      (function blink() {
+        setTimeout(function () {
+          cat.classList.add('is-blink');
+          setTimeout(function () {
+            cat.classList.remove('is-blink');
+            blink();
+          }, 420);
+        }, 3000 + Math.random() * 2000);
+      })();
     }
 
+    if (!menu) return;
+    function setOpen(open) {
+      menu.hidden = !open;
+      cat.setAttribute('aria-expanded', String(open));
+      cat.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
+    }
+    cat.addEventListener('click', function () { setOpen(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     document.addEventListener('click', function (e) {
-      var node = e.target;
-      while (node && node !== document) {
-        var text = (node.textContent || node.innerText || '').toLowerCase();
-        if (
-          text.includes('pavitra') ||
-          (node.classList && (node.classList.contains('signature') || node.classList.contains('pavitra-trigger'))) ||
-          node.dataset.pavitra !== undefined
-        ) {
-          spawnCat();
-          break;
-        }
-        node = node.parentElement;
-      }
-    }, true);
+      if (!menu.hidden && !menu.contains(e.target) && !cat.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { setOpen(false); cat.focus(); }
+    });
   }
 
   /* -------------------------------------------------------- */
@@ -383,12 +509,13 @@ const CONTACT = {
     applyContact();
     typewriter();
     initDrag();
-    initPetals();
     initMusic();
     initReveal();
     initImgFallback();
     initForm();
-    initWalkingCat();
+    initIntro();
+    initSectionFade();
+    initCat();
   }
 
   if (document.readyState === 'loading') {

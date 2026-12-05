@@ -275,57 +275,6 @@ img { display: block; max-width: 100%; }
 }
 
 /* ============================================================
-   FALLING PETALS
-   Ambient only. Built by site.js into any .petals container, so a
-   page opts in by adding one empty div. Sits behind the collage
-   objects and never takes pointer events.
-   ============================================================ */
-:root {
-  --petal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -42 40 48'%3E%3Cpath d='M0 4C16-8 18-26 0-40C-18-26-16-8 0 4Z'/%3E%3C/svg%3E");
-}
-
-.petals {
-  position: fixed;
-  inset: 0;
-  z-index: 0;            /* .pin is z-index 2, so petals drift behind */
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.petal {
-  position: absolute;
-  top: 0;
-  left: var(--x);
-  width: var(--size);
-  height: calc(var(--size) * 1.2);
-  /* the outer element only falls … */
-  animation: petalFall var(--dur) linear var(--delay) infinite;
-  will-change: transform;
-}
-.petal i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: var(--op);
-  background: linear-gradient(150deg, #f7d2dd, #dd88a8);
-  -webkit-mask: var(--petal) center / contain no-repeat;
-          mask: var(--petal) center / contain no-repeat;
-  /* … and the inner one sways and turns, so the two never fight
-     over a single transform property */
-  animation: petalSway var(--sway-dur) ease-in-out var(--delay) infinite;
-}
-
-@keyframes petalFall {
-  from { transform: translateY(-14vh); }
-  to   { transform: translateY(114vh); }
-}
-@keyframes petalSway {
-  0%   { transform: translateX(0)             rotate(0deg); }
-  50%  { transform: translateX(var(--sway))   rotate(180deg); }
-  100% { transform: translateX(0)             rotate(360deg); }
-}
-
-/* ============================================================
    CUT-OUT OBJECTS  (pure CSS props — each can hold a photo)
    ============================================================ */
 
@@ -752,27 +701,6 @@ img { display: block; max-width: 100%; }
 }
 .mug__steam::before { left: 28%; transform: rotate(14deg); }
 .mug__steam::after  { left: 52%; transform: rotate(-10deg); }
-
-/* ---- 12. the cat, asleep on the paperwork ------------------- */
-.cat {
-  position: absolute;
-  z-index: 4;
-  top: -33px;
-  left: -12px;
-  width: 78px;
-  pointer-events: none;
-}
-.cat svg { width: 100%; height: auto; display: block; }
-.cat__eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: catBlink 7s steps(1, end) infinite;
-}
-@keyframes catBlink {
-  0%, 90%   { transform: scaleY(1); }
-  92%, 95%  { transform: scaleY(0.12); }
-  97%, 100% { transform: scaleY(1); }
-}
 
 /* ---- 13. coffee ring stained into the paper ----------------- */
 .ring {
@@ -1245,7 +1173,6 @@ img { display: block; max-width: 100%; }
     transition-duration: 0.001ms !important;
   }
   .js .reveal { opacity: 1; transform: none; }
-  .petals { display: none; }   /* purely decorative — drop it entirely */
 }
 
 /* ============================================================
@@ -1253,6 +1180,7 @@ img { display: block; max-width: 100%; }
    ============================================================ */
 html, body {
   overflow-x: hidden;
+  overflow-x: clip;    /* clip, unlike hidden, keeps position: sticky working */
   max-width: 100%;
 }
 
@@ -1399,84 +1327,401 @@ html, body {
 }
 
 /* ============================================================
-   WALKING BLACK CAT ANIMATION (Green Eyes)
+   ONE-SCROLL HOME
+   Palette: bitter chocolate, oh so pink (peony), white beach.
+   Sections alternate chocolate / peony; white beach is only for
+   accents.
    ============================================================ */
-.signature, [data-pavitra], .pavitra-trigger {
-  cursor: pointer !important;
-  pointer-events: auto !important;
-  user-select: none;
+:root {
+  --choc:  #48281C;   /* bitter chocolate */
+  --peony: #F3C9D5;   /* oh so pink */
+  --beach: #F5F1E6;   /* white beach — accents only */
 }
 
-.walking-cat-runner {
-  position: fixed;
-  bottom: 20px;
-  left: 0;
-  top: auto;
-  right: auto;
-  width: 140px;
-  height: 84px;
-  z-index: 999999;
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("fonts/PinyonScript-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  src: url("fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-display: swap;
+}
+
+html:has(body.is-home) { background: var(--choc); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.is-home) { scroll-behavior: auto; }
+}
+
+/* ---- opening screen ----------------------------------------- */
+/* the extra height is the scroll distance the burst plays over */
+.intro-wrap { position: relative; height: 240vh; }
+
+.intro {
+  --s: 1;                       /* object scale, set by site.js to fit the screen */
+  --name-scale: 1;
+  --hint-o: 1;
+  --intro-bg: var(--choc);      /* site.js fades these as the objects arrive */
+  --intro-fg: var(--peony);
+  --star-rot: 0deg;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--intro-bg);
+  color: var(--intro-fg);
+}
+
+/* the big star, mostly off the right edge; it's peony, so it melts
+   into the background as that turns peony too */
+.intro__star {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 125vh;
+  height: 125vh;
+  transform: translate(52%, -50%) rotate(var(--star-rot));
+  fill: var(--peony);
+  opacity: var(--star-o, 1);
   pointer-events: none;
-  animation: catWalkAcross 4s linear forwards;
+  z-index: 0;
 }
 
-.walking-cat-svg {
+.intro__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--name-scale));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 1;          /* objects fly out from behind it */
+  will-change: transform;
+}
+
+.hello {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 400;
+  line-height: 1;
+  color: inherit;
+}
+.hello__hi {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.5vw, 36px);
+  letter-spacing: 0.01em;
+  opacity: 0.85;
+}
+.hello__name {
+  font-family: "Pinyon Script", "Snell Roundhand", cursive;
+  font-size: clamp(92px, 14vw, 220px);
+  line-height: 1.12;
+  padding: 0 0.12em;        /* the script's swashes overhang the box */
+  margin-top: -0.06em;
+}
+
+.intro .tagline {
+  position: static;        /* undo the old collage's absolute placement */
+  transform: none;
+  width: auto;
+  max-width: 92vw;
+  margin: 0.4em 0 0;
+  min-height: 1.4em;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 23px;
+  color: inherit;
+  transition: opacity 0.4s var(--ease);
+}
+.intro:not(.is-landed) .tagline { opacity: 0; }
+
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: var(--beach);
+  opacity: var(--hint-o);
+  transform: translateX(-50%);
+  animation: hintBob 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.scroll-hint::after {
+  content: "";
   display: block;
-  width: 140px;
-  height: 84px;
-  filter: drop-shadow(0 6px 12px rgba(61, 26, 46, 0.35));
+  width: 1px;
+  height: 22px;
+  margin: 8px auto 0;
+  background: currentColor;
+}
+@keyframes hintBob {
+  50% { transform: translate(-50%, 7px); }
 }
 
-.cat-body-wrap {
-  transform-origin: center bottom;
-  animation: catBodyBob 0.3s ease-in-out infinite alternate;
+/* the objects */
+.fly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--w) * var(--s));
+  z-index: 2;
+  display: block;
+  opacity: 0;              /* site.js fades them in as they fly */
+  pointer-events: none;    /* not clickable while bunched behind the name */
+  will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
+}
+.intro.is-landed a.fly { pointer-events: auto; }
+.fly--decor { z-index: 1; }
+
+.fly__art {
+  position: relative;
+  display: block;
+  transform: rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 10px 14px rgba(40, 20, 12, 0.22));
+  transition: transform 0.45s var(--ease), filter 0.45s var(--ease);
+}
+.fly__art > img,
+.fly__art > svg { display: block; width: 100%; height: auto; }
+
+/* hover: straighten up, lift, and cast a deeper shadow */
+a.fly:hover, a.fly:focus-visible { z-index: 5; outline: none; }
+a.fly:hover .fly__art,
+a.fly:focus-visible .fly__art {
+  transform: rotate(0deg) translateY(-8px) scale(1.06);
+  filter: drop-shadow(0 22px 24px rgba(40, 20, 12, 0.32));
+}
+a.fly:focus-visible .fly__art { outline: 2px dashed var(--beach); outline-offset: 8px; }
+
+@media (max-width: 720px) {
+  .fly { left: var(--mx); top: var(--my); }
+  /* portrait screens: a smaller star, low on the right, clear of the name */
+  .intro__star { top: 82%; width: 115vw; height: 115vw; transform: translate(45%, -50%) rotate(var(--star-rot)); }
+  .intro .tagline { font-size: 19px; }
 }
 
-.cat-tail-path {
-  transform-origin: 24px 38px;
-  animation: catTailMove 1s ease-in-out infinite alternate;
+/* less motion: no scroll burst, everything already in place */
+.intro-wrap.is-still { height: auto; }
+.intro-wrap.is-still .intro { position: relative; height: 100vh; }
+.intro-wrap.is-still .scroll-hint { display: none; }
+
+/* ---- sections ----------------------------------------------- */
+/* Sections have no background of their own. The page behind them
+   holds one colour while you read a section, then site.js fades the
+   whole page (background and text) into the next section's colours
+   as that section scrolls in. */
+body.is-home {
+  --page-bg: var(--peony);
+  --page-fg: var(--choc);
+  background: var(--page-bg);
+  color: var(--page-fg);
+}
+.sect {
+  position: relative;
+  min-height: 100vh;
+  padding: 18vh clamp(20px, 6vw, 96px) 120px;
+  color: var(--page-fg);
 }
 
-.cat-leg-back-left, .cat-leg-front-right {
-  transform-origin: 44px 48px;
-  animation: catLegStepA 0.3s ease-in-out infinite alternate;
+.sect__head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+/* section number: a small white-beach tag */
+.sect__num {
+  flex: none;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  color: var(--choc);
+  background: var(--beach);
+  padding: 4px 10px 3px;
+  border-radius: 999px;
+  transform: translateY(-0.6em);
+}
+.sect__title {
+  margin: 0;
+  font-family: "Pinyon Script", "Snell Roundhand", cursive;
+  font-weight: 400;
+  font-size: clamp(64px, 9vw, 132px);
+  line-height: 1.15;
+  color: inherit;
+}
+.sect__body {
+  max-width: 1100px;
+  margin: 40px auto 0;
 }
 
-.cat-leg-back-right, .cat-leg-front-left {
-  transform-origin: 92px 48px;
-  animation: catLegStepB 0.3s ease-in-out infinite alternate;
+/* ---- the cat, bottom-left on every section ------------------ */
+.cat {
+  position: fixed;
+  left: 18px;
+  bottom: 0;
+  z-index: 50;
+  width: 80px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 1px rgba(245, 241, 230, 0.55)) drop-shadow(0 6px 10px rgba(40, 20, 12, 0.25));
+  transition: transform 0.35s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.cat:hover { transform: translateY(-4px); }
+.cat:focus-visible { outline: 2px dashed var(--beach); outline-offset: 4px; }
+.cat > img { display: block; width: 100%; height: auto; }
+
+/* each eye is a black socket laid over the photo's eye, holding
+   a drawn eyeball that can look around and blink */
+.cat__eye {
+  position: absolute;
+  top: 34.8%;
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #000;
+  transform: translate(-50%, -50%);
+}
+.cat__eye--l { left: 27.5%; }
+.cat__eye--r { left: 70.2%; }
+.cat__eye i {
+  --ex: 0px;
+  --ey: 0px;
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 70% 30%, #fff 0 9%, transparent 10.5%),
+    radial-gradient(circle at 31% 64%, #fff 0 4.5%, transparent 6%),
+    radial-gradient(circle closest-side, #000 0 74%, #4f8f0b 76%, #78bd12 82%, #86cc18 90%, #5e9e0c 97%, transparent 99%);
+  transform: translate(var(--ex), var(--ey)) scaleY(1);
+  transition: transform 0.25s var(--ease);
+}
+/* a slow blink: lids close, hold, open */
+.cat.is-blink .cat__eye i {
+  transform: translate(var(--ex), var(--ey)) scaleY(0.08);
+  transition: transform 0.32s ease-in-out;
 }
 
-@keyframes catWalkAcross {
-  0% {
-    transform: translateX(-150px);
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(calc(100vw + 60px));
-    opacity: 0;
-  }
+/* the menu she opens */
+.cat-menu {
+  position: fixed;
+  left: 18px;
+  bottom: 120px;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 10px;
+  background: var(--beach);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(40, 20, 12, 0.3);
+  transform-origin: 30px 100%;
+  animation: menuIn 0.3s var(--ease);
+}
+.cat-menu[hidden] { display: none; }
+.cat-menu a {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.1;
+  color: var(--choc);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.cat-menu a:hover, .cat-menu a:focus-visible {
+  background: var(--peony);
+  transform: translateX(4px);
+  outline: none;
+}
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
 }
 
-@keyframes catBodyBob {
-  0%   { transform: translateY(0); }
-  100% { transform: translateY(-5px); }
+@media (max-width: 720px) {
+  .cat { width: 56px; left: 12px; }
+  .cat-menu { left: 12px; bottom: 88px; }
 }
 
-@keyframes catTailMove {
-  0%   { transform: rotate(-12deg); }
-  100% { transform: rotate(22deg); }
+/* ---- text inside a section ----------------------------------- */
+.prose-block {
+  max-width: 640px;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.7;
+}
+.prose-block p { margin: 0 0 1.1em; }
+.prose-block__lead {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.25;
+}
+.prose-block__sign {
+  font-family: "Pinyon Script", "Snell Roundhand", cursive;
+  font-size: 34px;
+  line-height: 1.2;
+  margin-top: 1.4em;
+}
+@media (max-width: 720px) {
+  .prose-block { font-size: 16px; }
 }
 
-@keyframes catLegStepA {
-  0%   { transform: rotate(-28deg); }
-  100% { transform: rotate(28deg); }
+/* ---- what i do: three items side by side ---------------------- */
+.doing {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
 }
-
-@keyframes catLegStepB {
-  0%   { transform: rotate(28deg); }
-  100% { transform: rotate(-28deg); }
+.doing__item {
+  padding-top: 22px;
+  border-top: 1px solid currentColor;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.doing__item p { margin: 0; }
+/* small white-beach label */
+.doing__tag {
+  display: inline-block;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  color: var(--choc);
+  background: var(--beach);
+  padding: 4px 10px 3px;
+  border-radius: 999px;
+}
+.doing__title {
+  margin: 16px 0 10px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1.15;
+}
+@media (max-width: 860px) {
+  .doing { grid-template-columns: 1fr; gap: 36px; }
+  .doing__item { font-size: 16px; }
 }

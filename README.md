@@ -35,21 +35,20 @@ picks up the surrounding text colour) and `--lily-outline` (the watermark).
 
 ## Pages
 
-| File | Nav label | What's on it |
-|---|---|---|
-| `index.html` | home | the collage — nine objects, each linking somewhere |
-| `about.html` | about me | the long-form intro + draggable photos |
-| `stills.html` | stills | photo grid |
-| `music.html` | music | guitar covers, played from YouTube |
-| `work.html` | work | what I do — the three services |
-| `projects.html` | projects | past projects + case studies |
-| `socials.html` | socials | social links + contact form |
-| `interests.html` | interests | nine herbarium specimen tags |
-| `professional.html` | professional | the CV page |
+It's a one-scroll site: everything lives in `index.html`. The opening screen
+(brown, with a big peony star) is followed by eight sections that alternate
+bitter chocolate and peony, each fading into the next:
 
-Every collage object goes somewhere different: film strip → stills, notebook →
-projects, sticky note → email, record sleeve → music, mug → work, polaroid →
-about, phone → socials, paper stack → professional, pressed lily → interests.
+about me (`#about`) · what i do (`#work`) · projects (`#projects`) ·
+professional (`#professional`) · gallery (`#gallery`) · music (`#music`) ·
+interests (`#interests`) · socials (`#socials`)
+
+The objects on the opening screen and the menu behind the cat (bottom-left)
+jump to these. The old page files (`about.html`, `music.html`, …) now just
+redirect to their section; the originals are kept in `_old/pages/`.
+
+Palette tokens are `--choc`, `--peony` and `--beach` (white beach, accents
+only) in `assets/style.css`.
 
 ## Before this goes live
 
@@ -115,11 +114,11 @@ custom domain at later.
 - The contact form has no backend — submitting it opens the visitor's mail app
   with the message pre-filled. If you'd rather it post somewhere, Netlify Forms
   or Formspree both drop in with one attribute change.
-- Objects on the home page and photos on the about page can be dragged around
-  (desktop only).
-- **Falling petals** drift down the home page. To turn them off, delete the
-  `<div class="petals">` from `index.html`; to add them to another page, paste
-  that same empty div in. Speed, size, opacity and count are the `PETALS` array
-  in `assets/site.js` — nine hand-placed lanes rather than random ones, so they
-  never clump. They skip themselves entirely for visitors whose system asks for
-  reduced motion, and drop to five on phones.
+- Photos on the about page can be dragged around (desktop only).
+- **Home intro**: the home page opens on "hi! i'm Pavitra". Scrolling bursts
+  the cut-out objects (`assets/home/`) out from behind the name to their spots;
+  scrolling back up pulls them in. Each object's landing spot is set inline in
+  `index.html` (`--x`/`--y` on desktop, `--mx`/`--my` on phones, `--w` width,
+  `--rot` tilt). The motion lives in `initIntro` in `assets/site.js`. The cat on
+  the books blinks and follows the flying objects (then the cursor) with her
+  eyes. Visitors who ask for reduced motion get everything already in place.
