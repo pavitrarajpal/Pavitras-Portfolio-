@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
 <link rel="preload" href="assets/fonts/PinyonScript-Regular.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin />
-<link rel="stylesheet" href="assets/style.css?v=v6" />
+<link rel="stylesheet" href="assets/style.css?v=v7" />
 <script>document.documentElement.className = "js";</script>
 </head>
 <body class="is-home">
@@ -55,7 +55,7 @@
       </a>
 
       <!-- envelope → email -->
-      <a class="fly" data-contact="email" href="mailto:hello@pavitrarajpal.com" aria-label="Email me"
+      <a class="fly" data-contact="email" href="mailto:pavitrarajpal@gmail.com" aria-label="Email me"
          style="--x:26%; --y:5%; --mx:58%; --my:4%; --w:190px; --rot:7deg;">
         <span class="fly__art"><img src="assets/home/envelope.png" alt="" width="460" height="325" /></span>
       </a>
@@ -169,7 +169,41 @@
 
   <section class="sect" id="projects" data-tone="choc">
     <header class="sect__head"><span class="sect__num">03</span><h2 class="sect__title">projects</h2></header>
-    <div class="sect__body"></div>
+    <!-- one card per project: preview, name, one short line. Each opens in a new tab. -->
+    <div class="sect__body">
+      <ul class="cards">
+        <li><a class="card" href="https://the-sakura-matcha.vercel.app/" target="_blank" rel="noopener">
+          <span class="card__img"><img src="assets/projects/sakura-matcha.jpg" alt="Sakura Matcha website home page" width="654" height="369" loading="lazy" /></span>
+          <span class="card__title">sakura matcha</span>
+          <span class="card__meta">website &middot; second year</span>
+        </a></li>
+        <li><a class="card" href="https://www.canva.com/design/DAHS2OtRaBs/zwd2k2BOPVvOKI_AiDMP7g/view" target="_blank" rel="noopener">
+          <span class="card__img"><img src="assets/projects/media-plan.jpg" alt="CROC IT media plan title slide" width="654" height="368" loading="lazy" /></span>
+          <span class="card__title">croc it</span>
+          <span class="card__meta">media strategy &amp; planning &middot; second year</span>
+        </a></li>
+        <li><a class="card" href="https://www.canva.com/design/DAHWTj75tEU/CAHuanwi207cSSnGXwCc4g/view" target="_blank" rel="noopener">
+          <span class="card__img"><img src="assets/projects/ai-strategy.jpg" alt="CivicLens title slide" width="654" height="368" loading="lazy" /></span>
+          <span class="card__title">civiclens</span>
+          <span class="card__meta">ai &amp; ai strategy &middot; third year</span>
+        </a></li>
+        <li><a class="card" href="https://www.canva.com/design/DAGy8wRUdN8/NscJNyA2tDfLtxfN8lMyQA/view" target="_blank" rel="noopener">
+          <span class="card__img"><img src="assets/projects/organic-social.jpg" alt="MOXIE Beauty brand analysis title slide" width="654" height="368" loading="lazy" /></span>
+          <span class="card__title">moxie beauty</span>
+          <span class="card__meta">organic social &amp; content strategy &middot; second year</span>
+        </a></li>
+        <li><a class="card" href="https://www.canva.com/design/DAG-9sbMqvE/QYLKM6YisTSgSXkLQoApww/view" target="_blank" rel="noopener">
+          <span class="card__img"><img src="assets/projects/vibe-coding.jpg" alt="HaBet web app title slide" width="654" height="368" loading="lazy" /></span>
+          <span class="card__title">habet</span>
+          <span class="card__meta">vibe coding &middot; first year</span>
+        </a></li>
+        <li><a class="card" href="https://www.canva.com/design/DAGoeYVvOJA/3CuSzrh7RQ_C2g9t1w8Rbw/view" target="_blank" rel="noopener">
+          <span class="card__img"><img src="assets/projects/seo.jpg" alt="Papa Don't Preach SEO project title slide" width="654" height="368" loading="lazy" /></span>
+          <span class="card__title">papa don&rsquo;t preach</span>
+          <span class="card__meta">seo &middot; summer project</span>
+        </a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="sect" id="professional" data-tone="peony">
@@ -184,7 +218,24 @@
 
   <section class="sect" id="music" data-tone="peony">
     <header class="sect__head"><span class="sect__num">06</span><h2 class="sect__title">music</h2></header>
-    <div class="sect__body"></div>
+    <!-- phone-shaped tiles, one per cover; each opens the reel on instagram -->
+    <div class="sect__body">
+      <p class="sect__kicker">most loved covers</p>
+      <ul class="reels">
+        <li><a class="reel" href="https://www.instagram.com/reel/DgIezyQAeJO/" target="_blank" rel="noopener" aria-label="Guitar cover 1 on Instagram">
+          <img src="assets/music/cover1.jpg" alt="" width="360" height="640" loading="lazy" /><span class="reel__play" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="reel" href="https://www.instagram.com/reel/DWMmSTvhQwD/" target="_blank" rel="noopener" aria-label="Guitar cover 2 on Instagram">
+          <img src="assets/music/cover2.jpg" alt="" width="360" height="640" loading="lazy" /><span class="reel__play" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="reel" href="https://www.instagram.com/reel/DV8enQOjK0S/" target="_blank" rel="noopener" aria-label="Guitar cover 3 on Instagram">
+          <img src="assets/music/cover3.jpg" alt="" width="360" height="640" loading="lazy" /><span class="reel__play" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="reel" href="https://www.instagram.com/reel/DNTME0jMQgH/" target="_blank" rel="noopener" aria-label="Guitar cover 4 on Instagram">
+          <img src="assets/music/cover4.jpg" alt="" width="360" height="640" loading="lazy" /><span class="reel__play" aria-hidden="true"></span>
+        </a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="sect" id="interests" data-tone="choc">
@@ -194,7 +245,35 @@
 
   <section class="sect" id="socials" data-tone="peony">
     <header class="sect__head"><span class="sect__num">08</span><h2 class="sect__title">socials</h2></header>
-    <div class="sect__body"></div>
+    <div class="sect__body">
+      <ul class="socials">
+        <li><a class="social" href="https://youtube.com/@pavitrarajpal" target="_blank" rel="noopener">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/></svg>
+          <span class="social__name">youtube</span>
+          <span class="social__handle">@pavitrarajpal</span>
+        </a></li>
+        <li><a class="social" href="https://www.linkedin.com/in/pavitra-rajpal-926125325/" target="_blank" rel="noopener">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5v6M12 16.5v-6M12 13.2c0-1.6.9-2.7 2.3-2.7s2.2 1 2.2 2.7v3.3"/><circle cx="8" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="social__name">linkedin</span>
+          <span class="social__handle">pavitra rajpal</span>
+        </a></li>
+        <li><a class="social" href="https://www.instagram.com/pavitra_rajpal/" target="_blank" rel="noopener">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="social__name">instagram</span>
+          <span class="social__handle">@pavitra_rajpal</span>
+        </a></li>
+        <li><a class="social" href="https://open.spotify.com/user/kit7znlpjijyza0zivyz1aqaz?si=e7b013ccaa2f4a81" target="_blank" rel="noopener">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.3 9.6c3.1-1 6.6-.7 9.3.8M7.9 12.6c2.6-.7 5.2-.5 7.5.7M8.6 15.4c1.9-.5 3.8-.3 5.4.5"/></svg>
+          <span class="social__name">spotify</span>
+          <span class="social__handle">my playlists</span>
+        </a></li>
+        <li><a class="social" href="https://in.pinterest.com/pavitrapsps/" target="_blank" rel="noopener">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 13.6l-1.4 5.6M10.3 14.2c-1-.5-1.6-1.5-1.6-2.8 0-2.3 1.7-4 3.9-4 2.2 0 3.6 1.5 3.6 3.4 0 2.3-1.3 4-3 4-1 0-1.7-.7-1.5-1.7l.7-2.7"/></svg>
+          <span class="social__name">pinterest</span>
+          <span class="social__handle">@pavitrapsps</span>
+        </a></li>
+      </ul>
+    </div>
   </section>
 </main>
 
@@ -218,9 +297,9 @@
   <a href="#music">music</a>
   <a href="#interests">interests</a>
   <a href="#socials">socials</a>
-  <a data-contact="email" href="mailto:hello@pavitrarajpal.com">email me</a>
+  <a data-contact="email" href="mailto:pavitrarajpal@gmail.com">email me</a>
 </nav>
 
-<script src="assets/site.js?v=v6"></script>
+<script src="assets/site.js?v=v7"></script>
 </body>
 </html>

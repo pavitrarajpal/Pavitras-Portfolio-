@@ -7,11 +7,12 @@
    Every page picks these up automatically.
 ------------------------------------------------------------ */
 const CONTACT = {
-  email:     'hello@pavitrarajpal.com',                            // TODO: your real email
-  instagram: 'https://instagram.com/pavitrarajpal',                // TODO: your real handle
-  youtube:   'https://youtube.com/@pavitrarajpal',                 // TODO: your real channel
-  tiktok:    'https://tiktok.com/@pavitrarajpal',                  // TODO: your real handle
-  linkedin:  'https://www.linkedin.com/in/pavitra-rajpal-926125325'
+  email:     'pavitrarajpal@gmail.com',
+  instagram: 'https://www.instagram.com/pavitra_rajpal/',
+  youtube:   'https://youtube.com/@pavitrarajpal',
+  linkedin:  'https://www.linkedin.com/in/pavitra-rajpal-926125325/',
+  spotify:   'https://open.spotify.com/user/kit7znlpjijyza0zivyz1aqaz?si=e7b013ccaa2f4a81',
+  pinterest: 'https://in.pinterest.com/pavitrapsps/'
 };
 
 (function () {
