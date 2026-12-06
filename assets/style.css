@@ -2330,3 +2330,367 @@ body.is-home::after { opacity: var(--peony-mix, 1); }
 .sect__star--7 { width: 59px; height: 49px; --star: polygon(87% 9%, 67% 42%, 100% 71%, 58% 78%, 45% 100%, 28% 78%, 0% 66%, 20% 44%, 21% 0%, 49% 23%); transform: translateY(-0.9em) rotate(6deg); }
 .sect__star--8 { width: 45px; height: 51px; --star: polygon(100% 43%, 78% 61%, 100% 100%, 57% 80%, 35% 94%, 34% 67%, 0% 43%, 43% 42%, 61% 0%, 76% 37%); transform: translateY(-0.9em) rotate(-12deg); }
 @media (max-width: 640px) { .sect__star { transform-origin: center; scale: 0.8; } }
+
+/* ===== interests: scattered watercolour objects with stop-motion wobble ===== */
+.hobbies {
+  position: relative;
+  list-style: none;
+  margin: 10px auto 0;
+  padding: 0;
+  max-width: 1100px;
+  height: 680px;
+}
+.hobby {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --r: 0deg;
+}
+.hobby__art { display: block; position: relative; }
+.hobby__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(20, 8, 4, 0.35));
+}
+.hobby__art,
+.hobby__label {
+  animation: crafty 1.6s steps(1, end) infinite;
+  animation-delay: var(--d, 0s);
+  transform: rotate(var(--r));
+}
+.hobby__label {
+  --r: -5deg;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 6px;
+  font-family: "Homemade Apple", "Bradley Hand", cursive;
+  font-size: 19px;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--peony);
+}
+.hobby__arrow {
+  width: 30px;
+  height: 23px;
+  margin-top: -8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes crafty {
+  0%   { transform: translate(0, 0) rotate(var(--r)); }
+  25%  { transform: translate(1.5px, -2px) rotate(calc(var(--r) + 1.4deg)); }
+  50%  { transform: translate(-1px, 1px) rotate(calc(var(--r) - 0.9deg)); }
+  75%  { transform: translate(1px, 1.5px) rotate(calc(var(--r) + 0.6deg)); }
+  100% { transform: translate(0, 0) rotate(var(--r)); }
+}
+
+/* desktop scatter */
+.hobby--guitar   { left: 0%;   top: 2%;  width: 250px; }
+.hobby--guitar   .hobby__art { --r: -6deg; --d: -0.3s; width: 250px; }
+.hobby--coffee   { left: 27%;  top: 0%;  }
+.hobby--coffee   .hobby__art { --r: 5deg; --d: -1.1s; width: 118px; }
+.hobby--dancing  { left: 45%;  top: 18%; }
+.hobby--dancing  .hobby__art { --r: 0deg; --d: -0.7s; width: 190px; }
+.hobby--flowers  { left: 71%;  top: 2%;  }
+.hobby--flowers  .hobby__art { --r: -3deg; --d: -1.3s; width: 300px; height: 250px; }
+.hobby__img--lily   { position: absolute; left: 0; top: 0; width: 175px; transform: rotate(-12deg); }
+.hobby__img--orchid { position: absolute; right: 0; bottom: 0; width: 150px; transform: rotate(9deg); }
+.hobby--photo    { left: 16%;  top: 56%; }
+.hobby--photo    .hobby__art { --r: 4deg; --d: -0.5s; width: 210px; }
+.hobby--painting { left: 74%;  top: 58%; }
+.hobby--painting .hobby__art { --r: -10deg; --d: -0.9s; width: 150px; }
+.hobby--guitar .hobby__label   { --d: -0.2s; }
+.hobby--coffee .hobby__label   { --d: -0.6s; --r: 4deg; }
+.hobby--dancing .hobby__label  { --d: -1.0s; }
+.hobby--flowers .hobby__label  { --d: -0.4s; --r: 3deg; }
+.hobby--photo .hobby__label    { --d: -1.2s; }
+.hobby--painting .hobby__label { --d: -0.8s; --r: 5deg; }
+
+@media (max-width: 900px) {
+  .hobbies {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 12px;
+    padding-top: 10px;
+  }
+  .hobby { position: static; width: auto !important; }
+  .hobby:nth-child(even) { margin-top: 40px; }
+  .hobby--guitar   .hobby__art { width: 150px; }
+  .hobby--coffee   .hobby__art { width: 86px; }
+  .hobby--dancing  .hobby__art { width: 130px; }
+  .hobby--flowers  .hobby__art { width: 170px; height: 150px; }
+  .hobby__img--lily   { width: 105px; }
+  .hobby__img--orchid { width: 92px; }
+  .hobby--photo    .hobby__art { width: 140px; }
+  .hobby--painting .hobby__art { width: 100px; }
+  .hobby__label { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hobby__art, .hobby__label { animation: none; }
+}
+
+/* ===== gallery: a slow-rolling film strip; hover a frame for the colour print ===== */
+.filmstrip {
+  position: relative;
+  width: 100vw;
+  margin: -40px 0 0 calc(50% - 50vw);
+  padding: 90px 0 100px;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.film__tilt { transform: rotate(-2deg); }
+.film__track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: film-roll 140s linear infinite;
+}
+/* keep rolling; pause only while a print is popped up */
+.film__track:has(.film__frame:hover),
+.film__track:has(.film__frame:focus-visible),
+.filmstrip.is-holding .film__track { animation-play-state: paused; }
+@keyframes film-roll { to { transform: translateX(-50%); } }
+
+.film__frame {
+  --w: 310px;
+  position: relative;
+  flex: none;
+  width: var(--w);
+  padding: 34px 9px 44px;
+  background-color: #16100d;
+  cursor: zoom-in;
+  outline: none;
+}
+/* sprocket holes, top and bottom */
+.film__frame::before,
+.film__frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, #efe3d3 9px 22px, transparent 22px 30px);
+  border-radius: 2px;
+  opacity: 0.9;
+}
+.film__frame::before { top: 11px; }
+.film__frame::after { bottom: 10px; }
+.film__bw {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 3px;
+  transition: filter 0.9s ease;
+}
+.film__num {
+  position: absolute;
+  left: 14px;
+  bottom: 25px;
+  font: 600 10px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 1.5px;
+  color: #d8893d;
+  opacity: 0.85;
+}
+/* the colour print that pops out */
+.film__pop {
+  position: absolute;
+  left: 9px;
+  top: 34px;
+  width: calc(100% - 18px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 6px solid #fbf5ec;
+  border-bottom-width: 22px;
+  border-radius: 2px;
+  box-shadow: 0 22px 44px rgba(10, 4, 2, 0.55);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+.film__frame:hover,
+.film__frame:focus-visible,
+.film__frame.is-open { z-index: 5; }
+.film__frame:hover .film__pop,
+.film__frame:focus-visible .film__pop,
+.film__frame.is-open .film__pop {
+  opacity: 1;
+  transform: scale(1.32) rotate(2.5deg);
+}
+.film__frame:hover .film__bw,
+.film__frame.is-open .film__bw { filter: brightness(0.6); }
+
+@media (max-width: 640px) {
+  .filmstrip { padding: 90px 0 100px; margin-top: -20px; }
+  .film__frame { --w: 200px; padding: 26px 6px 34px; }
+  .film__frame::before { top: 7px; height: 9px; }
+  .film__frame::after { bottom: 6px; height: 9px; }
+  .film__pop { left: 6px; top: 26px; width: calc(100% - 12px); border-width: 4px 4px 16px; }
+  .film__num { bottom: 17px; left: 8px; font-size: 8px; }
+  .film__frame.is-open .film__pop { transform: scale(1.4) rotate(2.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film__track { animation: none; }
+  .filmstrip { overflow-x: auto; }
+}
+
+/* ===== music: four phones spread evenly across the full width ===== */
+.reels {
+  max-width: none;
+  grid-template-columns: repeat(4, 200px);
+  justify-content: space-between;
+}
+@media (max-width: 960px) {
+  .reels { grid-template-columns: repeat(2, minmax(0, 200px)); justify-content: space-evenly; max-width: none; }
+}
+
+/* ===== socials: kraft luggage tags pegged on a sagging clothesline ===== */
+.socials {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0 0 40px;
+  margin-top: 30px;
+}
+.socials::before {           /* the twine */
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 0;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 90' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q500 120 1000 14' fill='none' stroke='%238a6446' stroke-width='2.4' stroke-dasharray='7 2'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+.socials li {
+  position: relative;
+  flex: 0 0 auto;
+  padding-top: var(--drop, 30px);
+  filter: drop-shadow(0 8px 10px rgba(72, 40, 28, 0.28));
+}
+.socials li:nth-child(1) { --drop: 26px; --sway-d: -0.4s; }
+.socials li:nth-child(2) { --drop: 44px; --sway-d: -2.1s; }
+.socials li:nth-child(3) { --drop: 50px; --sway-d: -1.2s; }
+.socials li:nth-child(4) { --drop: 44px; --sway-d: -3.0s; }
+.socials li:nth-child(5) { --drop: 26px; --sway-d: -1.7s; }
+/* wooden clothespin */
+.socials li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--drop) - 24px);
+  width: 13px;
+  height: 46px;
+  margin-left: -6.5px;
+  border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(90deg, #b07b48 0 45%, #6e4526 45% 55%, #c48d57 55% 100%);
+  box-shadow: 0 3px 6px rgba(72, 40, 28, 0.35);
+  z-index: 3;
+}
+.socials li::after {          /* the metal spring */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--drop) - 8px);
+  width: 19px;
+  height: 6px;
+  margin-left: -9.5px;
+  border-radius: 3px;
+  background: linear-gradient(#d8d4cc, #8f8a82);
+  z-index: 4;
+}
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  width: 150px;
+  height: 196px;
+  padding: 34px 12px 18px;
+  border-radius: 0 0 6px 6px;
+  background-color: #cfa97c;
+  background-blend-mode: multiply;
+  color: var(--choc);
+  text-align: center;
+  clip-path: polygon(22% 0, 78% 0, 100% 15%, 100% 100%, 0 100%, 0 15%);
+  -webkit-mask: radial-gradient(circle at 50% 22px, transparent 6px, #000 6.5px);
+          mask: radial-gradient(circle at 50% 22px, transparent 6px, #000 6.5px);
+  transform-origin: 50% 0;
+  animation: tag-sway 4.8s ease-in-out infinite alternate;
+  animation-delay: var(--sway-d, 0s);
+  transition: none;
+}
+/* reinforced ring round the punched hole */
+.social::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 246, 230, 0.7);
+}
+.social { position: relative; }
+.social__icon { grid-row: auto; width: 40px; height: 40px; margin-top: 8px; }
+.social__name { font-size: 26px; }
+.social__handle {
+  font-family: "Homemade Apple", "Bradley Hand", cursive;
+  font-size: 11px;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+@keyframes tag-sway {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
+}
+.social:hover,
+.social:focus-visible {
+  animation-play-state: paused;
+  transform: none;
+}
+.social:hover .social__name,
+.social:focus-visible .social__name { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  /* two straight lines of twine, three tags then two */
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 172px;
+    row-gap: 34px;
+    justify-items: center;
+    padding: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 11px, #8a6446 11px 13px, transparent 13px 206px);
+  }
+  .socials::before { display: none; }
+  .socials li { --drop: 22px !important; }
+  .socials li::before { top: 0; }
+  .socials li::after { top: 16px; }
+  .social { width: 104px; height: 148px; padding: 30px 6px 12px; }
+  .social__icon { width: 30px; height: 30px; }
+  .social__name { font-size: 19px; }
+  .social__handle { font-size: 8.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social { animation: none; }
+}

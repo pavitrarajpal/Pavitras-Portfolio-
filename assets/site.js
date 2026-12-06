@@ -291,6 +291,27 @@ const CONTACT = {
      Doodles: the handwritten notes and the ovals around titles
      draw themselves in once they scroll into view
   -------------------------------------------------------- */
+  // gallery film strip: tap a frame to show its colour print (touch screens have no hover)
+  function initFilm() {
+    var film = document.querySelector('.filmstrip');
+    if (!film) return;
+    function closeAll() {
+      film.querySelectorAll('.film__frame.is-open').forEach(function (f) { f.classList.remove('is-open'); });
+      film.classList.remove('is-holding');
+    }
+    film.addEventListener('click', function (e) {
+      if (!window.matchMedia('(hover: none)').matches) return;
+      var frame = e.target.closest('.film__frame');
+      if (!frame) return;
+      var wasOpen = frame.classList.contains('is-open');
+      closeAll();
+      if (!wasOpen) { frame.classList.add('is-open'); film.classList.add('is-holding'); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.filmstrip')) closeAll();
+    });
+  }
+
   function initDoodles() {
     var items = document.querySelectorAll('.doodle, .sect__title--circled');
     if (!items.length) return;
@@ -545,6 +566,7 @@ const CONTACT = {
     initSectionFade();
     initCat();
     initDoodles();
+    initFilm();
   }
 
   if (document.readyState === 'loading') {
