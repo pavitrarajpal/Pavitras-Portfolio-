@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
 <link rel="preload" href="assets/fonts/PinyonScript-Regular.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin />
-<link rel="stylesheet" href="assets/style.css?v=v7" />
+<link rel="stylesheet" href="assets/style.css?v=v21" />
 <script>document.documentElement.className = "js";</script>
 </head>
 <body class="is-home">
@@ -131,9 +131,9 @@
        Content goes inside each .sect__body.
        ============================================================ -->
   <section class="sect" id="about" data-tone="choc">
-    <header class="sect__head"><span class="sect__num">01</span><h2 class="sect__title">about me</h2></header>
+    <header class="sect__head"><span class="sect__star sect__star--1" aria-hidden="true"></span><h2 class="sect__title">about me</h2></header>
     <!-- SAMPLE TEXT — placeholder until the final wording is decided -->
-    <div class="sect__body">
+    <div class="sect__body sect__body--about">
       <div class="prose-block">
         <p class="prose-block__lead">half strategist, half daydreamer, and fully convinced the best ideas show up when you&rsquo;re not looking for them.</p>
         <p>i&rsquo;m a digital strategy student at Jai Hind College, Mumbai, which is a fancy way of saying i spend a lot of time wondering why people stop scrolling, and the rest of it trying to make them. i started out in ad operations at JioHotstar and now work in digital ad sales, so i&rsquo;ve seen campaigns from the back end and the front.</p>
@@ -141,11 +141,15 @@
         <p>off the clock i&rsquo;m recording guitar covers, or losing an entire evening to a bar&ccedil;a match without a single complaint. (i do have opinions about the lineup. several.)</p>
         <p class="prose-block__sign">trust the process &mdash; Pavitra</p>
       </div>
+      <figure class="about-photo">
+        <p class="doodle doodle--photo" aria-hidden="true"><span>me, mid-daydream</span><svg class="doodle__arrow" viewBox="0 0 80 60" aria-hidden="true"><path pathLength="1" d="M4 8C24 2 40 12 34 24C30 32 20 28 26 20C34 10 56 22 70 48"/><path pathLength="1" d="M59 45L70 48L69 36"/></svg></p>
+        <img src="assets/home/me-polaroid.jpg?v=3" alt="Pavitra smiling, chin in hand, in front of a Christmas tree" width="1056" height="1284" loading="lazy" />
+      </figure>
     </div>
   </section>
 
   <section class="sect" id="work" data-tone="peony">
-    <header class="sect__head"><span class="sect__num">02</span><h2 class="sect__title">what i do</h2></header>
+    <header class="sect__head"><span class="sect__star sect__star--2" aria-hidden="true"></span><h2 class="sect__title sect__title--circled">what i do<svg class="oval" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M44 28C94 6 232 4 282 34C312 56 272 104 160 110C60 114 6 88 14 58C20 36 62 18 124 13"/></svg></h2></header>
     <div class="sect__body">
       <ol class="doing">
         <li class="doing__item">
@@ -168,7 +172,7 @@
   </section>
 
   <section class="sect" id="projects" data-tone="choc">
-    <header class="sect__head"><span class="sect__num">03</span><h2 class="sect__title">projects</h2></header>
+    <header class="sect__head"><span class="sect__star sect__star--3" aria-hidden="true"></span><h2 class="sect__title">projects</h2><p class="doodle doodle--down" aria-hidden="true"><span>click any card, it opens up</span><svg class="doodle__arrow" viewBox="0 0 80 60" aria-hidden="true"><path pathLength="1" d="M4 8C24 2 40 12 34 24C30 32 20 28 26 20C34 10 56 22 70 48"/><path pathLength="1" d="M59 45L70 48L69 36"/></svg></p></header>
     <!-- one card per project: preview, name, one short line. Each opens in a new tab. -->
     <div class="sect__body">
       <ul class="cards">
@@ -207,17 +211,89 @@
   </section>
 
   <section class="sect" id="professional" data-tone="peony">
-    <header class="sect__head"><span class="sect__num">04</span><h2 class="sect__title">professional</h2></header>
-    <div class="sect__body"></div>
+    <header class="sect__head"><span class="sect__star sect__star--4" aria-hidden="true"></span><h2 class="sect__title">professional</h2><p class="doodle doodle--down" aria-hidden="true"><span>the serious bit. mostly.</span><svg class="doodle__arrow" viewBox="0 0 80 60" aria-hidden="true"><path pathLength="1" d="M4 8C24 2 40 12 34 24C30 32 20 28 26 20C34 10 56 22 70 48"/><path pathLength="1" d="M59 45L70 48L69 36"/></svg></p></header>
+    <!-- from the resume: ink stamps for the stats, a receipt per role, skills as pills -->
+    <div class="sect__body">
+      <ul class="ink-stamps">
+        <li class="ink-stamp"><b>100+</b><span>advertisers closed</span></li>
+        <li class="ink-stamp"><b>100+</b><span>IPL 2026 campaigns</span></li>
+        <li class="ink-stamp"><b>3</b><span>roles &amp; counting</span></li>
+      </ul>
+
+      <!-- one receipt per role -->
+      <ol class="receipts">
+        <li><div class="receipt">
+          <p class="receipt__co">JioHotstar</p>
+          <p class="receipt__sub">Mumbai</p>
+          <h3 class="receipt__role">consultant, digital ad sales</h3>
+          <p class="receipt__date">jul 2026 &ndash; now</p>
+          <hr />
+          <div class="receipt__row"><span>advertisers closed</span><i></i><span>100+</span></div>
+          <div class="receipt__row"><span>time taken</span><i></i><span>6 months</span></div>
+          <div class="receipt__row"><span>mostly</span><i></i><span>small &amp; mid-size</span></div>
+          <div class="receipt__row"><span>after-sales care</span><i></i><span>included</span></div>
+          <hr />
+          <p class="receipt__total"><span>total</span><em>one very happy client list</em></p>
+          <span class="receipt__bar" aria-hidden="true"></span>
+          <p class="receipt__thanks">thank you, come again</p>
+        </div></li>
+        <li><div class="receipt">
+          <p class="receipt__co">JioHotstar</p>
+          <p class="receipt__sub">Mumbai</p>
+          <h3 class="receipt__role">associate, ad operations</h3>
+          <p class="receipt__date">feb &ndash; jun 2026</p>
+          <hr />
+          <div class="receipt__row"><span>IPL 2026 campaigns</span><i></i><span>100+</span></div>
+          <div class="receipt__row"><span>at the peak</span><i></i><span>~30 a day</span></div>
+          <div class="receipt__row"><span>platform</span><i></i><span>Shifu</span></div>
+          <div class="receipt__row"><span>pacing reports</span><i></i><span>built</span></div>
+          <hr />
+          <p class="receipt__total"><span>total</span><em>campaigns fixed in time</em></p>
+          <span class="receipt__bar" aria-hidden="true"></span>
+          <p class="receipt__thanks">thank you, come again</p>
+        </div></li>
+        <li><div class="receipt">
+          <p class="receipt__co">Relkra Digital</p>
+          <p class="receipt__sub">Mumbai</p>
+          <h3 class="receipt__role">intern</h3>
+          <p class="receipt__date">aug &ndash; nov 2025</p>
+          <hr />
+          <div class="receipt__row"><span>influencer marketing</span><i></i><span>&#10003;</span></div>
+          <div class="receipt__row"><span>social media</span><i></i><span>&#10003;</span></div>
+          <div class="receipt__row"><span>trend analyses</span><i></i><span>&#10003;</span></div>
+          <div class="receipt__row"><span>creatives in Canva</span><i></i><span>&#10003;</span></div>
+          <hr />
+          <p class="receipt__total"><span>total</span><em>four months well spent</em></p>
+          <span class="receipt__bar" aria-hidden="true"></span>
+          <p class="receipt__thanks">thank you, come again</p>
+        </div></li>
+      </ol>
+
+      <div class="skills">
+        <div class="skills__row">
+          <span class="skills__label">good at</span>
+          <ul class="pills">
+            <li>digital ad sales</li><li>client relations</li><li>campaign reporting</li><li>influencer marketing</li><li>social media</li><li>trend analysis</li><li>seo</li>
+          </ul>
+        </div>
+        <div class="skills__row">
+          <span class="skills__label">tools of the trade</span>
+          <ul class="pills">
+            <li>Shifu</li><li>Google Ads</li><li>Google Sheets</li><li>Canva</li><li>SEMrush</li><li>Ahrefs</li><li>Metricool</li><li>ChatGPT</li><li>Gemini</li>
+          </ul>
+        </div>
+        <p class="skills__study">currently studying b.com (digital strategy) at Jai Hind College, 2024 &ndash; 2027</p>
+      </div>
+    </div>
   </section>
 
   <section class="sect" id="gallery" data-tone="choc">
-    <header class="sect__head"><span class="sect__num">05</span><h2 class="sect__title">gallery</h2></header>
+    <header class="sect__head"><span class="sect__star sect__star--5" aria-hidden="true"></span><h2 class="sect__title">gallery</h2></header>
     <div class="sect__body"></div>
   </section>
 
   <section class="sect" id="music" data-tone="peony">
-    <header class="sect__head"><span class="sect__num">06</span><h2 class="sect__title">music</h2></header>
+    <header class="sect__head"><span class="sect__star sect__star--6" aria-hidden="true"></span><h2 class="sect__title">music</h2><p class="doodle doodle--down" aria-hidden="true"><span>press play, i&rsquo;ll wait</span><svg class="doodle__arrow" viewBox="0 0 80 60" aria-hidden="true"><path pathLength="1" d="M4 8C24 2 40 12 34 24C30 32 20 28 26 20C34 10 56 22 70 48"/><path pathLength="1" d="M59 45L70 48L69 36"/></svg></p></header>
     <!-- phone-shaped tiles, one per cover; each opens the reel on instagram -->
     <div class="sect__body">
       <p class="sect__kicker">most loved covers</p>
@@ -239,12 +315,12 @@
   </section>
 
   <section class="sect" id="interests" data-tone="choc">
-    <header class="sect__head"><span class="sect__num">07</span><h2 class="sect__title">interests</h2></header>
+    <header class="sect__head"><span class="sect__star sect__star--7" aria-hidden="true"></span><h2 class="sect__title">interests</h2></header>
     <div class="sect__body"></div>
   </section>
 
   <section class="sect" id="socials" data-tone="peony">
-    <header class="sect__head"><span class="sect__num">08</span><h2 class="sect__title">socials</h2></header>
+    <header class="sect__head"><span class="sect__star sect__star--8" aria-hidden="true"></span><h2 class="sect__title sect__title--circled">socials<svg class="oval" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M44 28C94 6 232 4 282 34C312 56 272 104 160 110C60 114 6 88 14 58C20 36 62 18 124 13"/></svg></h2></header>
     <div class="sect__body">
       <ul class="socials">
         <li><a class="social" href="https://youtube.com/@pavitrarajpal" target="_blank" rel="noopener">
@@ -275,6 +351,24 @@
       </ul>
     </div>
   </section>
+
+  <!-- the ending: one big line, what i do as pills, and an email button -->
+  <section class="sect sect--end" id="contact" data-tone="choc">
+    <div class="end">
+      <p class="end__kicker">got an idea, a brief, or a half-formed thought?</p>
+      <h2 class="end__title">let&rsquo;s work together</h2>
+      <ul class="pills pills--end">
+        <li>ideation</li><li>content &amp; design</li><li>digital ad sales</li><li>social media</li>
+      </ul>
+      <div class="end__cta">
+        <a class="end__mail" data-contact="email" href="mailto:pavitrarajpal@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
+          pavitrarajpal@gmail.com
+        </a>
+        <p class="doodle doodle--cta" aria-hidden="true"><span>go on, say hi</span><svg class="doodle__arrow" viewBox="0 0 80 60" aria-hidden="true"><path pathLength="1" d="M4 8C24 2 40 12 34 24C30 32 20 28 26 20C34 10 56 22 70 48"/><path pathLength="1" d="M59 45L70 48L69 36"/></svg></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ============================================================
@@ -300,6 +394,6 @@
   <a data-contact="email" href="mailto:pavitrarajpal@gmail.com">email me</a>
 </nav>
 
-<script src="assets/site.js?v=v7"></script>
+<script src="assets/site.js?v=v10"></script>
 </body>
 </html>

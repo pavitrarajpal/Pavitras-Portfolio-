@@ -161,6 +161,8 @@ const CONTACT = {
           'translate(' + (f.dx * q).toFixed(1) + 'px,' + (f.dy * q).toFixed(1) + 'px) ' +
           'rotate(' + (f.spin * q).toFixed(1) + 'deg) scale(' + (0.3 + 0.7 * e).toFixed(3) + ')';
         f.el.style.opacity = Math.min(1, t * 2.2).toFixed(3);
+        // clickable as soon as it has settled, not only once every object has
+        f.el.classList.toggle('is-set', t >= 0.85);
       });
 
       var e = easeOut(flight);
@@ -176,9 +178,11 @@ const CONTACT = {
         stage.style.setProperty('--intro-bg', 'var(--page-bg)');
         stage.style.setProperty('--intro-fg', 'var(--page-fg)');
         stage.style.setProperty('--star-o', '0');   // it has melted in; keep it gone
+        stage.style.setProperty('--intro-mix', 'var(--peony-mix)');
       } else {
         stage.style.setProperty('--star-o', '1');
         stage.style.setProperty('--intro-bg', mix(CHOC, PEONY, m));
+        stage.style.setProperty('--intro-mix', m.toFixed(3));
         // the text flips quickly around the middle of the fade, so it spends
         // as little time as possible the same shade as the background
         stage.style.setProperty('--intro-fg', mix(PEONY, CHOC, smooth(clamp((m - 0.3) / 0.3))));
@@ -281,6 +285,27 @@ const CONTACT = {
   function initDrag() {
     if (window.matchMedia('(max-width: 720px)').matches) return;  // no drag on small screens
     document.querySelectorAll('.pin, .float').forEach(draggable);
+  }
+
+  /* --------------------------------------------------------
+     Doodles: the handwritten notes and the ovals around titles
+     draw themselves in once they scroll into view
+  -------------------------------------------------------- */
+  function initDoodles() {
+    var items = document.querySelectorAll('.doodle, .sect__title--circled');
+    if (!items.length) return;
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-drawn'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-drawn');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    items.forEach(function (el) { io.observe(el); });
   }
 
   /* --------------------------------------------------------
@@ -437,6 +462,8 @@ const CONTACT = {
       });
       body.style.setProperty('--page-bg', css(bg));
       body.style.setProperty('--page-fg', css(fg));
+      // how far toward peony we are: fades the pink cloth texture over the leather
+      body.style.setProperty('--peony-mix', Math.min(1, Math.max(0, (bg[0] - 72) / 171)).toFixed(3));
     }
     function onScroll() {
       if (!queued) { queued = true; requestAnimationFrame(paint); }
@@ -517,6 +544,7 @@ const CONTACT = {
     initIntro();
     initSectionFade();
     initCat();
+    initDoodles();
   }
 
   if (document.readyState === 'loading') {

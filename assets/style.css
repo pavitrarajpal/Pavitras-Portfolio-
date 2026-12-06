@@ -1350,6 +1350,12 @@ html, body {
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Homemade Apple";
+  src: url("fonts/HomemadeApple-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
 html:has(body.is-home) { background: var(--choc); scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html:has(body.is-home) { scroll-behavior: auto; }
@@ -1482,7 +1488,8 @@ html:has(body.is-home) { background: var(--choc); scroll-behavior: smooth; }
   will-change: transform, opacity;
   -webkit-tap-highlight-color: transparent;
 }
-.intro.is-landed a.fly { pointer-events: auto; }
+.intro.is-landed a.fly,
+.intro a.fly.is-set { pointer-events: auto; }
 .fly--decor { z-index: 1; }
 
 .fly__art {
@@ -1745,6 +1752,7 @@ body.is-home {
 }
 .card {
   display: block;
+  max-width: none;
   color: inherit;
   text-decoration: none;
   transform: rotate(var(--tilt, -1.2deg));
@@ -1891,3 +1899,434 @@ body.is-home {
   .socials { gap: 12px; }
   .social { min-width: 0; width: 100%; }
 }
+
+/* ---- about me: text + polaroid ------------------------------- */
+.sect__body--about {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+.about-photo {
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+  margin: 8px 0 0;
+  transform: rotate(3deg);
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(20, 8, 4, 0.35),
+    0 14px 28px rgba(20, 8, 4, 0.35),
+    0 30px 60px rgba(20, 8, 4, 0.25);
+}
+.about-photo:hover { transform: rotate(0) translateY(-8px); }
+/* glossy print: a reflection slides across the photo when you hover.
+   The box matches the photo area inside the white frame. */
+.about-photo { position: relative; }
+.about-photo::after {
+  content: "";
+  position: absolute;
+  left: 5.11%;
+  top: 5.61%;
+  width: 89.77%;
+  height: 73.83%;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.05) 44%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 62%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  mix-blend-mode: screen;
+  transition: background-position 1s cubic-bezier(.2,.8,.2,1);
+}
+.about-photo:hover::after { background-position: 0 0; }
+@media (prefers-reduced-motion: reduce) { .about-photo, .about-photo::after { transition: none; } }
+@media (max-width: 860px) {
+  .sect__body--about { grid-template-columns: 1fr; gap: 48px; }
+  .about-photo { max-width: 280px; }
+}
+
+/* ---- handwritten doodles ------------------------------------- */
+/* little notes in Homemade Apple with a curly arrow; they draw themselves
+   in when they scroll into view (site.js adds .is-drawn) */
+.sect__head { flex-wrap: wrap; position: relative; }
+.doodle {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 0;
+  font-family: "Homemade Apple", "Bradley Hand", cursive;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.7;
+  color: inherit;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+.doodle span { opacity: 0; transition: opacity 0.6s ease 0.1s; white-space: nowrap; }
+.doodle__arrow {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  margin-top: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.doodle__arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease 0.4s; }
+.doodle__arrow path + path { transition-delay: 1.2s; transition-duration: 0.3s; }
+.doodle.is-drawn span { opacity: 1; }
+.doodle.is-drawn .doodle__arrow path { stroke-dashoffset: 0; }
+
+/* next to a section title, pointing down into the section */
+.doodle--down { align-self: center; margin-left: 10px; }
+
+/* above the about me polaroid, pointing at it */
+.doodle--photo {
+  position: absolute;
+  top: -58px;
+  left: -46px;
+  transform: rotate(-9deg);
+}
+.doodle--photo .doodle__arrow { transform: rotate(14deg); margin-top: 14px; }
+
+/* next to the email button, pointing back at it */
+.doodle--cta { align-self: center; }
+.doodle--cta .doodle__arrow { order: -1; transform: rotate(60deg) scaleX(-1); margin-top: 0; }
+
+/* hand-drawn oval around a title */
+.sect__title--circled { position: relative; }
+.oval {
+  position: absolute;
+  left: -11%;
+  top: 0;
+  width: 122%;
+  height: 104%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.oval path { vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease 0.2s; }
+.sect__title--circled.is-drawn .oval path { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle span, .doodle__arrow path, .oval path { transition: none; }
+}
+@media (max-width: 720px) {
+  .doodle { font-size: 15px; }
+  .doodle__arrow { width: 46px; height: 36px; }
+  .doodle--down { margin-left: 0; }
+  .doodle--photo { top: -50px; left: -6px; }
+}
+
+/* ---- professional -------------------------------------------- */
+/* stats as rubber stamps in brown ink */
+.ink-stamps {
+  list-style: none;
+  margin: 0 0 56px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 40px;
+}
+.ink-stamp {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 4px solid var(--choc);
+  outline: 2px solid var(--choc);
+  outline-offset: -13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  color: var(--choc);
+  opacity: 0.88;
+  transform: rotate(-12deg);
+  /* uneven ink, like a real stamp */
+  -webkit-mask: radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.55) 61%, #000 75%);
+  mask: radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.55) 61%, #000 75%);
+}
+.ink-stamp:nth-child(2) { transform: rotate(9deg) translateY(12px); }
+.ink-stamp:nth-child(3) { transform: rotate(-4deg); }
+.ink-stamp b {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 1;
+}
+.ink-stamp span {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* one receipt per role, with torn zigzag edges */
+.receipts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+.receipts li:nth-child(2) { margin-top: 34px; }
+.receipts li { filter: drop-shadow(0 12px 18px rgba(72, 40, 28, 0.22)); }
+.receipt {
+  --zig: 10px;
+  padding: 28px 22px 34px;
+  background: var(--beach);
+  color: var(--choc);
+  font-size: 13px;
+  line-height: 1.55;
+  transform: rotate(-1.5deg);
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 var(--zig) / 100% calc(100% - 2 * var(--zig)) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / calc(2 * var(--zig)) var(--zig) repeat-x,
+    conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 0 100% / calc(2 * var(--zig)) var(--zig) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 var(--zig) / 100% calc(100% - 2 * var(--zig)) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / calc(2 * var(--zig)) var(--zig) repeat-x,
+    conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 0 100% / calc(2 * var(--zig)) var(--zig) repeat-x;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+.receipts li:nth-child(2) .receipt { transform: rotate(1.5deg); }
+.receipts li:nth-child(3) .receipt { transform: rotate(-0.5deg); }
+.receipts li .receipt:hover { transform: rotate(0) translateY(-6px); }
+.receipt p { margin: 0; }
+.receipt__co {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.receipt__sub {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.receipt__role {
+  margin: 14px 0 2px;
+  text-align: center;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.receipt__date {
+  text-align: center;
+  font-family: "Homemade Apple", "Bradley Hand", cursive;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.receipt hr { border: 0; border-top: 2px dashed rgba(72, 40, 28, 0.45); margin: 14px 0; }
+.receipt__row { display: flex; align-items: baseline; gap: 6px; }
+.receipt__row span:first-child { flex: none; }
+.receipt__row i { flex: 1; border-bottom: 2px dotted rgba(72, 40, 28, 0.4); transform: translateY(-4px); }
+.receipt__row span:last-child { flex: none; font-weight: 500; }
+.receipt__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.receipt__total em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+}
+.receipt__bar {
+  display: block;
+  height: 34px;
+  margin: 14px 20px 0;
+  background: repeating-linear-gradient(90deg,
+    var(--choc) 0 2px, transparent 2px 4px, var(--choc) 4px 7px,
+    transparent 7px 9px, var(--choc) 9px 10px, transparent 10px 14px);
+}
+.receipt__thanks {
+  margin-top: 14px !important;
+  text-align: center;
+  font-family: "Homemade Apple", "Bradley Hand", cursive;
+  font-size: 14px;
+}
+
+.skills { margin-top: 84px; display: grid; gap: 22px; }
+.skills__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.skills__label {
+  min-width: 170px;
+  font-family: "Homemade Apple", "Bradley Hand", cursive;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pills li {
+  padding: 6px 14px 5px;
+  border-radius: 999px;
+  background: var(--beach);
+  color: var(--choc);
+  font-size: 14px;
+}
+.skills__study {
+  margin: 14px 0 0;
+  font-family: "Homemade Apple", "Bradley Hand", cursive;
+  font-size: 17px;
+  line-height: 1.9;
+  transform: rotate(-1deg);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) { .receipt { transition: none; } }
+@media (max-width: 960px) {
+  .receipts { grid-template-columns: 1fr; max-width: 380px; gap: 36px; }
+  .receipts li:nth-child(2) { margin-top: 0; }
+}
+@media (max-width: 720px) {
+  .ink-stamps { gap: 14px 18px; margin-bottom: 44px; justify-content: center; }
+  .ink-stamp { width: 140px; height: 140px; padding: 20px; outline-offset: -11px; }
+  .ink-stamp:nth-child(2) { transform: rotate(9deg); }
+  .ink-stamp b { font-size: 40px; }
+  .ink-stamp span { font-size: 10px; }
+  .skills__label { min-width: 0; width: 100%; }
+}
+
+/* ---- the ending: let's work together ------------------------ */
+.sect--end {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.end { max-width: 760px; }
+.end__kicker {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.2vw, 28px);
+}
+.end__title {
+  margin: 6px 0 30px;
+  font-family: "Pinyon Script", "Snell Roundhand", cursive;
+  font-weight: 400;
+  font-size: clamp(64px, 10vw, 150px);
+  line-height: 1.1;
+}
+.pills--end { justify-content: center; }
+.pills--end li { font-size: 15px; padding: 7px 16px 6px; }
+.end__cta {
+  margin-top: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.end__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--peony);
+  color: var(--choc);
+  text-decoration: none;
+  font-size: 17px;
+  box-shadow: 0 10px 24px rgba(20, 8, 4, 0.3);
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+.end__mail svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.end__mail:hover, .end__mail:focus-visible { transform: translateY(-4px) rotate(-1.5deg); }
+.end__mail:focus-visible { outline: 2px solid var(--beach); outline-offset: 4px; }
+@media (max-width: 720px) {
+  .end__cta { flex-direction: column; gap: 4px; }
+  .end__mail { font-size: 15px; padding: 12px 20px; }
+  .doodle--cta .doodle__arrow { transform: rotate(150deg) scaleX(-1); }
+}
+
+/* ---- textures ------------------------------------------------- */
+/* leather for the brown, cloth for the pink. The leather sits underneath
+   and the pink cloth fades in on top as the page turns pink
+   (site.js sets --peony-mix on the body and --intro-mix on the opening screen). */
+body.is-home::before,
+body.is-home::after,
+.intro::before,
+.intro::after {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+body.is-home::before,
+body.is-home::after { position: fixed; inset: 0; }
+.intro { isolation: isolate; }
+body.is-home { position: relative; z-index: 0; }
+.intro::before,
+.intro::after { position: absolute; inset: 0; }
+body.is-home::before,
+.intro::before { background-image: url("textures/choc.jpg"); background-size: 540px; }
+body.is-home::after,
+.intro::after { background-image: url("textures/peony.jpg"); background-size: 480px; }
+body.is-home::after { opacity: var(--peony-mix, 1); }
+.intro::after { opacity: var(--intro-mix, 0); }
+
+/* every white-beach surface gets a paper texture */
+.cat-menu,
+.doing__tag,
+.reel__play,
+.social,
+.receipt,
+.pills li {
+  background-image: url("textures/paper.jpg");
+  background-size: 512px;
+}
+
+/* heading stars: lopsided paper stars replace the numbered circles */
+.sect__star { flex: none; display: block; position: relative; width: 50px; height: 48px; filter: drop-shadow(1px 2px 0 rgba(72, 40, 28, 0.28)); }
+.sect__star::before { content: ""; position: absolute; inset: 0; clip-path: var(--star); background: var(--beach) url("textures/paper.jpg") center / 512px; }
+.sect__star--1 { width: 51px; height: 46px; --star: polygon(69% 0%, 73% 40%, 100% 59%, 67% 71%, 61% 100%, 40% 81%, 0% 76%, 16% 57%, 5% 13%, 39% 27%); transform: translateY(-0.9em) rotate(-14deg); }
+.sect__star--2 { width: 43px; height: 54px; --star: polygon(76% 11%, 73% 49%, 100% 79%, 65% 76%, 51% 100%, 33% 75%, 0% 67%, 25% 44%, 17% 0%, 50% 32%); transform: translateY(-0.9em) rotate(-5deg); }
+.sect__star--3 { width: 57px; height: 45px; --star: polygon(100% 8%, 89% 43%, 99% 72%, 64% 64%, 45% 100%, 41% 62%, 0% 56%, 37% 30%, 46% 0%, 67% 21%); transform: translateY(-0.9em) rotate(8deg); }
+.sect__star--4 { width: 46px; height: 46px; --star: polygon(47% 0%, 64% 34%, 100% 41%, 75% 60%, 82% 100%, 44% 72%, 9% 82%, 23% 54%, 0% 34%, 37% 27%); transform: translateY(-0.9em) rotate(8deg); }
+.sect__star--5 { width: 54px; height: 50px; --star: polygon(50% 0%, 70% 31%, 100% 44%, 70% 56%, 75% 100%, 45% 67%, 12% 80%, 15% 53%, 0% 36%, 30% 30%); transform: translateY(-0.9em) rotate(15deg); }
+.sect__star--6 { width: 47px; height: 57px; --star: polygon(100% 35%, 72% 62%, 95% 100%, 43% 85%, 10% 97%, 23% 62%, 0% 40%, 27% 37%, 35% 0%, 53% 34%); transform: translateY(-0.9em) rotate(-5deg); }
+.sect__star--7 { width: 59px; height: 49px; --star: polygon(87% 9%, 67% 42%, 100% 71%, 58% 78%, 45% 100%, 28% 78%, 0% 66%, 20% 44%, 21% 0%, 49% 23%); transform: translateY(-0.9em) rotate(6deg); }
+.sect__star--8 { width: 45px; height: 51px; --star: polygon(100% 43%, 78% 61%, 100% 100%, 57% 80%, 35% 94%, 34% 67%, 0% 43%, 43% 42%, 61% 0%, 76% 37%); transform: translateY(-0.9em) rotate(-12deg); }
+@media (max-width: 640px) { .sect__star { transform-origin: center; scale: 0.8; } }
