@@ -291,6 +291,24 @@ const CONTACT = {
      Doodles: the handwritten notes and the ovals around titles
      draw themselves in once they scroll into view
   -------------------------------------------------------- */
+  // the closing star turns as the last page scrolls in, like the opening one
+  function initEndStar() {
+    var sect = document.querySelector('.sect--end');
+    var star = sect && sect.querySelector('.end__star');
+    if (!star || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var r = sect.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
+      sect.style.setProperty('--end-rot', (-p * 72).toFixed(2) + 'deg');
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
   // gallery film strip: tap a frame to show its colour print (touch screens have no hover)
   function initFilm() {
     var film = document.querySelector('.filmstrip');
@@ -312,8 +330,58 @@ const CONTACT = {
     });
   }
 
+  // heading loops. Each loop is redrawn at its heading's real size (a stretched
+  // svg leaves the pen stroke short on wide titles), then it closes while you
+  // scroll down towards the end and opens again while you scroll back up.
+  function initLoops() {
+    var titles = Array.prototype.slice.call(document.querySelectorAll('.sect__title--circled'));
+    if (!titles.length) return;
+    var loops = titles.map(function (t) {
+      var svg = t.querySelector('.oval');
+      var path = svg.querySelector('path');
+      return { title: t, svg: svg, path: path, tpl: path.getAttribute('d') };
+    });
+    function fit() {
+      loops.forEach(function (l) {
+        var r = l.svg.getBoundingClientRect();
+        var w = Math.max(1, r.width), h = Math.max(1, r.height);
+        var i = 0;
+        var d = l.tpl.replace(/-?\d+(\.\d+)?/g, function (n) {
+          var v = parseFloat(n) * (i++ % 2 === 0 ? w / 300 : h / 120);
+          return v.toFixed(1);
+        });
+        l.svg.setAttribute('viewBox', '0 0 ' + w.toFixed(1) + ' ' + h.toFixed(1));
+        l.path.setAttribute('d', d);
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lastY = window.scrollY, down = true, ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY;
+      if (y !== lastY) down = y > lastY;
+      lastY = y;
+      var vh = window.innerHeight;
+      loops.forEach(function (l) {
+        var r = l.title.getBoundingClientRect();
+        var inView = r.bottom > vh * 0.08 && r.top < vh * 0.92;
+        // in view: follow the scroll direction. Out of view: closed once passed, open before.
+        var closed = reduce ? true : (inView ? down : r.bottom <= vh * 0.08);
+        l.title.classList.toggle('is-drawn', closed);
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
   function initDoodles() {
-    var items = document.querySelectorAll('.doodle, .sect__title--circled');
+    var items = document.querySelectorAll('.doodle');
     if (!items.length) return;
     if (!('IntersectionObserver' in window)) {
       items.forEach(function (el) { el.classList.add('is-drawn'); });
@@ -566,7 +634,9 @@ const CONTACT = {
     initSectionFade();
     initCat();
     initDoodles();
+    initLoops();
     initFilm();
+    initEndStar();
   }
 
   if (document.readyState === 'loading') {
